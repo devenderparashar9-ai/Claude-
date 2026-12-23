@@ -154,7 +154,7 @@ Sound: Room tone and taps.
 
 | Start | Seconds | Picture |
 |---|---|---|
-| 6:49.44 | 1.76 | Footage 1322056: Inside A Supermarket |
+| 6:49.44 | 1.76 | Footage 854634: Time Lapse Video of People Inside The Grocery |
 | 6:51.20 | 2.56 | Footage 4121744: Couple Pushing the Shopping Cart in the Grocery |
 | 6:53.76 | 5.80 | Footage 4309719: Time-Lapse Video of a Person Pushing a Grocery Cart |
 | 6:59.56 | 4.80 | Footage 992601: Inside The Grocery Store |

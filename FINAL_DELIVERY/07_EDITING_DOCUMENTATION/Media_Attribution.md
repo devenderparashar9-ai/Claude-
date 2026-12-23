@@ -2,7 +2,7 @@
 
 ## Footage
 
-All 111 clips come from Pexels under the [Pexels License](https://www.pexels.com/license/), which allows free commercial use and does not require credit. They are listed here for your records.
+All 110 clips come from Pexels under the [Pexels License](https://www.pexels.com/license/), which allows free commercial use and does not require credit. They are listed here for your records.
 
 **All footage is illustrative.** None of it was filmed at Metro India, Reliance Retail, D-Mart or Udaan. Shots in those sections carry an on-screen "सांकेतिक दृश्य" label. Many warehouse, van and supermarket clips were filmed outside India.
 
@@ -13,7 +13,6 @@ All 111 clips come from Pexels under the [Pexels License](https://www.pexels.com
 | 854634 | Time Lapse Video of People Inside The Grocery | https://www.pexels.com/video/854634/ |
 | 855859 | Packaging Machine | https://www.pexels.com/video/855859/ |
 | 992601 | Inside The Grocery Store | https://www.pexels.com/video/992601/ |
-| 1322056 | Inside A Supermarket | https://www.pexels.com/video/1322056/ |
 | 2745883 | A Worker Transferring Goods In A Forklift | https://www.pexels.com/video/2745883/ |
 | 3191900 | Group Of People In Discussion About A Contract | https://www.pexels.com/video/3191900/ |
 | 3209759 | A Vendor Selling Fresh Vegetables In A Market | https://www.pexels.com/video/3209759/ |
