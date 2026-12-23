@@ -2,7 +2,7 @@
 
 ## Footage
 
-All 110 clips come from Pexels under the [Pexels License](https://www.pexels.com/license/), which allows free commercial use and does not require credit. They are listed here for your records.
+All 109 clips come from Pexels under the [Pexels License](https://www.pexels.com/license/), which allows free commercial use and does not require credit. They are listed here for your records.
 
 **All footage is illustrative.** None of it was filmed at Metro India, Reliance Retail, D-Mart or Udaan. Shots in those sections carry an on-screen "सांकेतिक दृश्य" label. Many warehouse, van and supermarket clips were filmed outside India.
 
@@ -47,7 +47,6 @@ All 110 clips come from Pexels under the [Pexels License](https://www.pexels.com
 | 4295731 | Men Unloading Boxed from a Delivery Van | https://www.pexels.com/video/4295731/ |
 | 4295733 | Two Working Men Loading Boxes In A Van | https://www.pexels.com/video/4295733/ |
 | 4296840 | Men Loading Boxes into the Van | https://www.pexels.com/video/4296840/ |
-| 4309719 | Time-Lapse Video of a Person Pushing a Grocery Cart | https://www.pexels.com/video/4309719/ |
 | 4318380 | Grocery Cart Full of Tissue Rolls | https://www.pexels.com/video/4318380/ |
 | 4320049 | A Cargo Truck Entering The Highway Via The Shoulder Road | https://www.pexels.com/video/4320049/ |
 | 4332776 | A Man Using a Smartphone | https://www.pexels.com/video/4332776/ |

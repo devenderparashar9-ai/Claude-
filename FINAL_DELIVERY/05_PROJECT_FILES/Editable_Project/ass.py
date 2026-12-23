@@ -15,7 +15,7 @@ YCbCr Matrix: TV.709
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,Mukta SemiBold,79,&H00FFFFFF,&H0,&H00121315,&H90000000,0,0,0,0,100,100,0,0,1,3.4,1.6,2,160,160,36,1
 Style: Big,Mukta ExtraBold,150,&H00FFFFFF,&H0,&H00121315,&H90000000,0,0,0,0,100,100,0,0,1,3,3,1,130,130,330,1
-Style: Small,Mukta SemiBold,50,&H005AB2DC,&H0,&H00121315,&H90000000,0,0,0,0,100,100,0,0,1,2.6,2,1,134,130,290,1
+Style: Small,Mukta SemiBold,60,&H005AB2DC,&H0,&H00121315,&H90000000,0,0,0,0,100,100,0,0,1,3,2,1,134,130,290,1
 Style: Tag,Mukta Medium,33,&H00E6E6E6,&H0,&H64121315,&H64121315,0,0,0,0,100,100,0,0,3,7,0,9,50,44,38,1
 
 [Events]
@@ -24,8 +24,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 def lines(w):
     s=' '.join(w); w=s.split()
     if len(s)<=36: return [w]
-    best=min(range(1,len(w)),key=lambda k:abs(len(' '.join(w[:k]))-len(' '.join(w[k:])))+(0 if w[k-1][-1] in '।,?:' else 3)+(8 if w[k] in('है','हैं','है।','हैं।','का','की','के','को','से','में','पर','ने','×','=','+','–') else 0)); return [w[:best],w[best:]]
-key=lambda w:bool(re.search(r'\d',w))
+    best=min(range(1,len(w)),key=lambda k:abs(len(' '.join(w[:k]))-len(' '.join(w[k:])))+(0 if w[k-1][-1] in '।,?:' else 3)+(8 if w[k].strip('।,?') in('लाख','करोड़','दिन','पीस','रुपये','है','हैं','है।','हैं।','का','की','के','को','से','में','पर','ने','×','=','+','–') else 0)); return [w[:best],w[best:]]
+key=lambda w:bool(re.search(r'\d',w)) and 'B2B' not in w
 ev=[];srt=[]
 for n,c in enumerate(P['caps'],1):
     L=lines(c['w']); srt.append(f"{n}\n{tc(c['a'],',')} --> {tc(c['b'],',')}\n"+'\n'.join(' '.join(l) for l in L)+'\n')
@@ -40,7 +40,7 @@ G=[s for s in P['shots'] if s['v'][0]=='g']
 for o in P['ov']:
     b=min([o['b']]+[g['at'] for g in G if g['at']>o['a']])
     ev.append(f"Dialogue: 2,{tc(o['a'])},{tc(b)},Big,,0,0,0,,{{\\an1\\pos(130,800)\\fad(220,180)}}{o['big']}")
-    if o['small']: ev.append(f"Dialogue: 3,{tc(o['a']+.12)},{tc(b)},Small,,0,0,0,,{{\\an1\\pos(136,838)\\fad(220,180)}}{o['small']}")
+    if o['small']: ev.append(f"Dialogue: 3,{tc(o['a']+.12)},{tc(b)},Small,,0,0,0,,{{\\an1\\pos(136,845)\\fad(220,180)}}{o['small']}")
 run=None;runs=[]
 for s in P['shots']:
     x=story.TAG.get(s['seg']) if s['v'][0]=='c' else None

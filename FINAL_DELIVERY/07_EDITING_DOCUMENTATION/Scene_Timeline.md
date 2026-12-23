@@ -154,9 +154,9 @@ Sound: Room tone and taps.
 
 | Start | Seconds | Picture |
 |---|---|---|
-| 6:49.44 | 1.76 | Footage 854634: Time Lapse Video of People Inside The Grocery |
+| 6:49.44 | 1.76 | Footage 992601: Inside The Grocery Store |
 | 6:51.20 | 2.56 | Footage 4121744: Couple Pushing the Shopping Cart in the Grocery |
-| 6:53.76 | 5.80 | Footage 4309719: Time-Lapse Video of a Person Pushing a Grocery Cart |
+| 6:53.76 | 5.80 | Footage 854634: Time Lapse Video of People Inside The Grocery |
 | 6:59.56 | 4.80 | Footage 992601: Inside The Grocery Store |
 | 7:04.36 | 7.00 | Motion graphic `g4` |
 | 7:11.36 | 1.68 | Footage 4318380: Grocery Cart Full of Tissue Rolls |
@@ -167,7 +167,7 @@ Sound: Room tone and taps.
 | 7:40.80 | 3.64 | Footage 4121748: A Couple Pushing the Shopping Cart in the Grocery |
 | 7:44.44 | 2.32 | Footage 7019171: People Working Inside a Warehouse |
 | 7:46.76 | 6.88 | Footage 5044417: Delivery Man Counting The Boxes In A Cargo Van |
-| 7:53.64 | 2.52 | Footage 4309719: Time-Lapse Video of a Person Pushing a Grocery Cart |
+| 7:53.64 | 2.52 | Footage 4318380: Grocery Cart Full of Tissue Rolls |
 | 7:56.16 | 5.16 | Footage 5305003: Dropping Ten Rupee Coins on the Floor |
 | 8:01.32 | 2.28 | Chapter card: Udaan: ऐप बनाम ज़मीन |
 

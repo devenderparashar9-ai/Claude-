@@ -43,23 +43,39 @@ for s in shots:
     if s['v'][0]=='g': s['P']={k:(round(cue(*c)-s['at'],3) if isinstance(c,tuple) else c) for k,c in s['v'][2].items()}
 # captions
 caps=[]
+POST=('है','हैं','का','की','के','को','से','में','पर','ने','तक','भी','ही','तो','था','थी','थे','रुपये','करोड़','लाख','दिन','पीस','बार','सकता','सकती','पड़ेगी','पड़ता','जाता','जाती','जाते','होती','होता','रहा','रही')
+def pieces(w):
+    L=lambda a,b:len(' '.join(w[a:b])); n=len(w)
+    if L(0,n)<=66: return [(0,n)]
+    import math; m=math.ceil(L(0,n)/60); best={0:(0,[])}
+    for step in range(m):
+        nb={}
+        for a0,(c0,pp) in best.items():
+            for b0 in range(a0+1,n+1):
+                l=L(a0,b0)
+                if l>68: break
+                c=c0+(l-L(0,n)/m)**2
+                if b0<n:
+                    x=w[b0].strip('।,?:;'); 
+                    if x in POST: c+=500
+                    if w[b0-1][-1]==',': c-=260
+                    if any(z.isdigit() for z in w[b0-1]): c+=300
+                if b0 not in nb or c<nb[b0][0]: nb[b0]=(c,pp+[(a0,b0)])
+        best=nb
+    return best[n][1] if n in best else [(0,n)]
 for s in S:
-    i=s['i']; cur=[]
-    def flush():
-        if cur: caps.append(dict(a=st[i]+A[i]['tok'][cur[0]][0],b=st[i]+A[i]['tok'][cur[-1]][1],seg=i,w=[s['toks'][k][0] for k in cur])); cur.clear()
-    n=len(s['toks'])
-    for k in range(n):
-        w=s['toks'][k][0]; L=len(' '.join(s['toks'][z][0] for z in cur+[k]))
-        if L>66: flush()
-        cur.append(k); L=len(' '.join(s['toks'][z][0] for z in cur)); rest=len(' '.join(x[0] for x in s['toks'][k+1:]))
-        if w[-1] in '।?' or (w[-1] in ',:' and L>=34 and rest>14) or (L>=44 and rest>=18 and w in('है','हैं','कि','और','से','में','को','तो')): flush()
-    flush()
-# merge very short captions with the next one in the same segment
-k=0
-while k<len(caps)-1:
-    a,b=caps[k],caps[k+1]
-    if a['seg']==b['seg'] and len(' '.join(a['w']+b['w']))<=64 and (a['b']-a['a']<1.3 or b['b']-b['a']<1.1): a['w']+=b['w'];a['b']=b['b'];caps.pop(k+1)
-    else:k+=1
+    i=s['i']; w=[x[0] for x in s['toks']]; st0=0; sent=[]
+    for k,x in enumerate(w):
+        if x[-1] in '।?:' : sent.append((st0,k+1)); st0=k+1
+    if st0<len(w): sent.append((st0,len(w)))
+    # join very short neighbouring sentences
+    k=0
+    while k<len(sent)-1:
+        a0,b0=sent[k];a1,b1=sent[k+1]
+        if len(' '.join(w[a0:b1]))<=64 and (min(len(' '.join(w[a0:b0])),len(' '.join(w[a1:b1])))<=16): sent[k]=(a0,b1); sent.pop(k+1)
+        else: k+=1
+    for a0,b0 in sent:
+        for p,q in pieces(w[a0:b0]): caps.append(dict(a=st[i]+A[i]['tok'][a0+p][0],b=st[i]+A[i]['tok'][a0+q-1][1],seg=i,w=w[a0+p:a0+q]))
 for k,c in enumerate(caps):
     nx=caps[k+1]['a'] if k+1<len(caps) else 1e9
     c['a']=max(0,c['a']-.04); c['b']=min(max(c['b']+.25,c['a']+1.0),nx-.06)
