@@ -28,6 +28,10 @@ const WHO={
  seth:{skin:'#bd8456',top:'#7b3fa0',leg:'#2e2a33',shoe:'#1c1a1f',hair:'#15100f'},
  bittu:{skin:'#c48a5b',top:'#8e2140',leg:'#33415c',shoe:'#f4f1ea',hair:'#1b1210'},
  bua:{skin:'#b97f54',top:'#1f7f86',leg:'#1f7f86',shoe:'#7a4a2b',hair:'#8d8782'},
+ stu:{skin:'#c98d5e',top:'#f7f7f2',leg:'#2a3f6b',shoe:'#8a6a4a',hair:'#1b1210'},
+ btu:{skin:'#a9704a',top:'#f7f7f2',leg:'#2a3f6b',shoe:'#8a6a4a',hair:'#231612'},
+ pah:{skin:'#b87a4e',top:'#b87a4e',leg:'#b87a4e',shoe:'#b87a4e',hair:'#1b1210'},
+ pbh:{skin:'#c98d5e',top:'#c98d5e',leg:'#c98d5e',shoe:'#c98d5e',hair:'#2a1a12'},
  a:{skin:'#b87a4e',top:'#5aa469',leg:'#5b4a3f',shoe:'#333',hair:'#1f1512'},b:{skin:'#d09a6c',top:'#e08a3c',leg:'#2f3b52',shoe:'#333',hair:'#2a1a12'},
  w1:{skin:'#c98d5e',top:'#3aa39a',leg:'#3aa39a',shoe:'#7a4a2b',hair:'#1f1512'},w2:{skin:'#a9704a',top:'#e0a030',leg:'#e0a030',shoe:'#7a4a2b',hair:'#1f1512'}};
 // o:{x,y,s,who,f(face dir),t,talk,mood,walk,la,ra,sit,look,shades}
@@ -51,6 +55,8 @@ function ch(c,o){const p=WHO[o.who],t=o.t||0,s=o.s||1,fem=['maa','bua','w1','w2'
   if(o.who[0]==='m'){c.beginPath();c.moveTo(sh[0]-58,sh[1]+14);c.quadraticCurveTo(-70,-200,-56,-146);c.lineTo(-14,-146);c.lineTo(sh[0]-8,sh[1]+16);c.closePath();fs(c,'#7a3f2a',INK,4);c.beginPath();c.moveTo(sh[0]+58,sh[1]+14);c.quadraticCurveTo(70,-200,56,-146);c.lineTo(16,-146);c.lineTo(sh[0]+10,sh[1]+16);c.closePath();fs(c,'#7a3f2a',INK,4);for(let i=0;i<3;i++)el(c,1,-262+i*32,4,4,'#d9b13b',INK,2)}
   if(o.who.startsWith('sohan')){line(c,[[sh[0],sh[1]+16],[0,-132]],'rgba(40,20,20,.45)',4);poly(c,[[sh[0]-26,sh[1]-8],[sh[0],sh[1]+26],[sh[0]+26,sh[1]-8]],p.skin,INK,4);if(o.gold){c.beginPath();c.arc(sh[0],sh[1]+2,34,.2,Math.PI-.2);fs(c,null,INK,11);c.beginPath();c.arc(sh[0],sh[1]+2,34,.2,Math.PI-.2);fs(c,null,'#f3c53c',6)}rr(c,sh[0]+16,sh[1]+52,30,30,4,p.top,INK,3)}
   if(o.who==='ravi'||o.who==='bittu'){line(c,[[sh[0],sh[1]],[0,-132]],o.who==='bittu'?'#5f132a':'#1d5fa5',4);poly(c,[[sh[0]-22,sh[1]-6],[sh[0],sh[1]+24],[sh[0]+22,sh[1]-6]],'#fff',INK,4)}
+  if(o.who==='stu'||o.who==='btu'){line(c,[[sh[0],sh[1]],[0,-132]],'#b9b9b0',4);poly(c,[[sh[0]-6,sh[1]+4],[sh[0]+8,sh[1]+4],[sh[0]+12,sh[1]+74],[sh[0]+1,sh[1]+90],[sh[0]-10,sh[1]+74]],'#2a3f6b',INK,3)}
+  if(o.who==='pah'||o.who==='pbh'){c.beginPath();c.moveTo(sh[0]-34,sh[1]+52);c.quadraticCurveTo(sh[0]-6,sh[1]+72,sh[0]+4,sh[1]+50);c.quadraticCurveTo(sh[0]+20,sh[1]+72,sh[0]+42,sh[1]+50);fs(c,null,'rgba(60,25,15,.6)',5);poly(c,[[-60,-168],[60,-168],[62,-92],[8,-92],[0,-118],[-8,-92],[-62,-92]],'#d5303a',INK,5)}
   if(o.who==='kaka'){c.beginPath();c.moveTo(sh[0]-52,sh[1]+4);c.quadraticCurveTo(sh[0],sh[1]+34,sh[0]+52,sh[1]+4);c.lineTo(sh[0]+44,sh[1]+110);c.lineTo(sh[0]+18,sh[1]+104);c.lineTo(sh[0]+20,sh[1]+40);c.quadraticCurveTo(sh[0],sh[1]+52,sh[0]-54,sh[1]+30);c.closePath();fs(c,'#d64533',INK,4);for(let i=0;i<4;i++)line(c,[[sh[0]+21,sh[1]+52+i*13],[sh[0]+44,sh[1]+55+i*13]],'#f6d9c5',3)}
   if(o.who==='seth'){c.beginPath();c.arc(sh[0],sh[1]+2,34,.2,Math.PI-.2);fs(c,null,INK,12);c.beginPath();c.arc(sh[0],sh[1]+2,34,.2,Math.PI-.2);fs(c,null,'#f3c53c',7);for(const[a,b]of[[-40,-230],[34,-200],[-30,-165],[44,-250]])el(c,a,b,9,9,'#c48be0',null)}}
  // head
@@ -73,7 +79,7 @@ function ch(c,o){const p=WHO[o.who],t=o.t||0,s=o.s||1,fem=['maa','bua','w1','w2'
  if(o.who==='kaka'){c.beginPath();c.moveTo(14,17);c.bezierCurveTo(-6,14,-20,24,-26,36);c.bezierCurveTo(-8,32,4,30,14,25);c.bezierCurveTo(24,30,38,32,52,34);c.bezierCurveTo(46,20,34,14,14,17);fs(c,'#f6f4ef',INK,4)}
  if(o.who[0]==='m'&&o.who!=='maa'){c.beginPath();c.moveTo(14,18);c.bezierCurveTo(-4,14,-14,22,-16,32);c.bezierCurveTo(0,28,30,28,46,31);c.bezierCurveTo(42,20,30,14,14,18);fs(c,p.hair,INK,4);if(o.who==='mohan'){for(const ex of[-8,34]){c.beginPath();c.arc(ex,-4,19,0,7);fs(c,null,INK,4)}line(c,[[11,-5],[15,-5]],INK,4);line(c,[[-27,-6],[-52,-10]],INK,4)}}
  if(o.who==='sohano'){for(let i=0;i<9;i++)el(c,-22+i*8,46+(i%2)*5,2,2,'#5a524d',null)}
- if(o.who==='seth'||o.who==='a'){c.beginPath();c.moveTo(-8,24);c.quadraticCurveTo(14,14,36,23);c.quadraticCurveTo(14,24,-8,24);fs(c,INK,INK,4)}
+ if(o.who==='seth'||o.who==='a'||o.who==='pah'||o.who==='pbh'){c.beginPath();c.moveTo(-8,24);c.quadraticCurveTo(14,14,36,23);c.quadraticCurveTo(14,24,-8,24);fs(c,INK,INK,4)}
  if(o.tear){const q=(t*.6)%1;c.globalAlpha=1-q*.6;el(c,38,12+q*34,5,8,'#7cc7f2',INK,2.5);c.globalAlpha=1}
  if(o.sweat){const q=(t*.8)%1;el(c,-34,-28+q*36,6,9,'#8fd2f5',INK,3)}
  c.restore();
