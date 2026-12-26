@@ -16,7 +16,7 @@ def g(p,x,r,seed,cap):
 if not os.path.exists("refs/B.wav"):sf.write("refs/B.wav",g("Middle aged Indian businessman, loud jovial heavy voice","सोहन भाई! सारी बोरी मैं उठा लेता हूँ। बस, पैसा नब्बे दिन में।",None,3,70),SR)
 only=list(map(int,sys.argv[1].split(","))) if len(sys.argv)>1 else None;base=int(sys.argv[2]) if len(sys.argv)>2 else 5
 for n,p in enumerate(L):
-    o=f"audio/r{n:03d}.wav"
+    o=f"audio/r{n:03d}.wav" if base==5 else f"audio/t{n:03d}_{base}.wav"
     if (only is None and os.path.exists(o)) or (only and n not in only):continue
     x=p[1];est=len(x)/13.5+.3;t=time.time();best=None
     for k in range(4):
