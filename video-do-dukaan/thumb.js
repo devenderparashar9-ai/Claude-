@@ -1,0 +1,10 @@
+const K=require('./kit');const W=1920,H=1080,cv=K.createCanvas(W,H),c=cv.getContext('2d'),f=require('fs');
+c.save();c.beginPath();c.moveTo(0,0);c.lineTo(1000,0);c.lineTo(900,H);c.lineTo(0,H);c.clip();c.drawImage(K.road('day'),0,0);K.shopF(c,470,900,1.28,{...K.NM.m,open:1});c.restore();
+c.save();c.beginPath();c.moveTo(1000,0);c.lineTo(W,0);c.lineTo(W,H);c.lineTo(900,H);c.clip();c.drawImage(K.road('night'),0,0);K.shopF(c,1450,900,1.28,{...K.NM.s,open:0,nolock:1,wall:'#c9a58e'});const g=c.createRadialGradient(1450,640,60,1450,640,800);g.addColorStop(0,'rgba(255,60,50,.35)');g.addColorStop(1,'rgba(10,8,30,.55)');c.fillStyle=g;c.fillRect(0,0,W,H);c.restore();
+K.line(c,[[1000,-20],[900,H+20]],K.YEL,16);
+K.lock(c,1510,730,3,-.06);
+K.ch(c,{who:'mohan',x:330,y:1330,s:2.35,t:1,mood:'happy',ra:[104,-240],hold:c=>K.cash(c,16,0,.62)});K.ch(c,{who:'sohan',x:1130,y:1330,s:2.35,t:1,mood:'wow',sweat:1,gold:1});
+c.fillStyle='rgba(15,10,25,.0)';
+K.rr(c,30,28,860,190,26,K.GRN,'#fff',10);K.txt(c,'कम बेचा, अमीर',460,132,122,'#fff',{sw:18});
+K.rr(c,1020,28,870,190,26,K.RED,'#fff',10);K.txt(c,'3 गुना बेचा, बंद!',1455,132,118,K.YEL,{sw:18});
+const o=K.createCanvas(1280,720);o.getContext('2d').drawImage(cv,0,0,1280,720);f.mkdirSync('out',{recursive:true});f.writeFileSync('out/thumbnail.jpg',o.toBuffer('image/jpeg',94));

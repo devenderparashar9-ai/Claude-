@@ -1,0 +1,11 @@
+// node render.js <startFrame> <endFrame> <out.mp4>  |  node render.js still <outdir> <sec,sec,..|shots>
+const K=require('./rig'),Z=require('./scenes'),fs=require('fs'),{spawn}=require('child_process');
+const TL=JSON.parse(fs.readFileSync(__dirname+'/timeline.json')),FPS=30,{W,H}=K;const cv=K.createCanvas(W,H),c=cv.getContext('2d');
+const vg=K.createCanvas(W,H);{const v=vg.getContext('2d'),g=v.createRadialGradient(960,540,620,960,540,1180);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(20,5,15,.38)');v.fillStyle=g;v.fillRect(0,0,W,H)}
+function draw(G){const s=TL.shots.find(s=>G<s.end)||TL.shots.at(-1),T=G-s.start,D=s.end-s.start;
+ Z.now(G);const S={G,T,D,u:K.cl(T/D),at:i=>s.lines[i]?G-s.lines[i].start:-1e3,dur:i=>s.lines[i]?s.lines[i].dur:1,k:sp=>{for(const l of s.lines)if(l.sp===sp){const q=G-l.start;if(q>=0&&q<l.dur)return l.env[Math.floor(q*30)]||0}return 0}};
+ c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.fillStyle='#000';c.fillRect(0,0,W,H);c.save();Z[s.id](c,S);c.restore();c.globalAlpha=1;c.drawImage(vg,0,0);
+ if(T<.13&&s!==TL.shots[0]){c.globalAlpha=.5*(1-T/.13);c.fillStyle='#fff3d0';c.fillRect(0,0,W,H);c.globalAlpha=1}}
+if(process.argv[2]==='still'){const d=process.argv[3],a=process.argv[4];fs.mkdirSync(d,{recursive:true});const L=a==='shots'?TL.shots.flatMap(s=>[[s.id+'_a',s.start+(s.end-s.start)*.4],[s.id+'_b',s.end-.35]]):a.split(',').map(x=>['t'+x,+x]);L.forEach(([n,t],i)=>{try{draw(t);const m=K.createCanvas(640,360);m.getContext('2d').drawImage(cv,0,0,640,360);fs.writeFileSync(`${d}/${String(i).padStart(3,'0')}_${n}.jpg`,m.toBuffer('image/jpeg',85))}catch(e){console.log(n,e.message)}})}
+else{const[a,b,o]=[+process.argv[2],+process.argv[3],process.argv[4]];const ff=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',`${W}x${H}`,'-r',FPS,'-i','-','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709','-threads','2',o],{stdio:['pipe','inherit','inherit']});
+ (async()=>{for(let f=a;f<b;f++){draw(f/FPS);if(!ff.stdin.write(Buffer.from(cv.data())))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();fs.writeFileSync(o+'.json',JSON.stringify(Z.EV))})()}
