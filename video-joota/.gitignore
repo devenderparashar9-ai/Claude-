@@ -1,0 +1,5 @@
+out/
+audio/
+clips/
+node_modules
+__pycache__/
