@@ -1,0 +1,13 @@
+raw/
+trim/
+align/
+sh/
+audio/
+clips/
+out/*
+!out/thumbnail.png
+__pycache__/
+plan.json
+gfxlist.json
+list.txt
+cap.ass
