@@ -15,7 +15,7 @@ for s in segs():
     a=max(0,k[0]*240-int(.06*sr)); b=min(len(x),k[-1]*240+int(.16*sr)); x=x[a:b]; fd=int(.012*sr); x[:fd]*=np.linspace(0,1,fd); q=int(.08*sr); x[-q:]*=np.linspace(1,0,q)
     sf.write(f'trim/{n}.wav',x,sr,subtype='PCM_24')
     y=librosa.resample(x.astype('float32'),orig_sr=sr,target_sr=16000)
-    ws=[w for g in M.transcribe(y,language='hi',beam_size=1,word_timestamps=True,condition_on_previous_text=False,initial_prompt='होलसेल बिजनेस, मार्जिन, सौ रुपये, डेढ़ प्रतिशत, करोड़')[0] for w in g.words]
+    ws=[w for g in M.transcribe(y,language='hi',beam_size=1,word_timestamps=True,condition_on_previous_text=False,initial_prompt='चोर बाज़ार, कबाड़ी, दुकानदार, पंखा, मोलभाव, घड़ी, हज़ार रुपये')[0] for w in g.words]
     hc='';ht=[]
     for w in ws:
         c=norm(w.word)
