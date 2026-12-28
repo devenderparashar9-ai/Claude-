@@ -14,7 +14,7 @@ def bars(f):
     """widest black bars (top,bottom) seen in the clip, in 360p rows"""
     r=np.frombuffer(ff("-i",f,"-vf","scale=1:360,format=gray,fps=6","-f","rawvideo","-"),np.uint8).reshape(-1,360);r=r[r.max(1)>50]
     def edge(c):return next((k for k in range(45) if c[k]>20),0)
-    a=[edge(c) for c in r];b=[edge(c[::-1]) for c in r];a=max(a,default=0);b=max(b,default=0);return (a+2 if a>2 else 0),(b+2 if b>2 else 0)
+    a=[edge(c) for c in r];b=[edge(c[::-1]) for c in r];a=max(a,default=0);b=max(b,default=0);a=a or (b if b>8 else 0);return (a+2 if a>2 else 0),(b+2 if b>2 else 0)
 S=[];t=0
 for n in range(1,LAST+1):
     x,_=librosa.load(f"../audio/v{n}_5.wav" if n<5 else f"audio/v{n}_{PICK.get(n,5)}.wav",sr=SR);x=tight(x,SR);x=x*.085/np.sqrt(np.mean(x[np.abs(x)>.01]**2))
@@ -65,7 +65,7 @@ for s in S:
     for i,(r,txt) in enumerate(q):
         z=s["x"].size/SR;a=s["vo"]+z*r;b=s["vo"]+z*q[i+1][0] if i+1<len(q) else s["at"]+s["L"]-.08;A.append((a,b,txt));add(fx,ding(),a,.07)
 tc=lambda q:f"{int(q//3600)}:{int(q//60%60):02d}:{q%60:05.2f}"
-open("out/cards.ass","w",encoding="utf8").write("[Script Info]\nPlayResX: 1920\nPlayResY: 1080\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\nStyle: C,Baloo 2,92,&H00FFFFFF,&H0036128C,&H0036128C,1,3,16,0,1,90,90,90\n[Events]\nFormat: Layer,Start,End,Style,Text\n"+"".join(f"Dialogue: 0,{tc(a)},{tc(b)},C,{{\\fad(120,100)\\fscx70\\fscy70\\t(0,140,\\fscx100\\fscy100)}}{x}\n" for a,b,x in A))
+open("out/cards.ass","w",encoding="utf8").write("[Script Info]\nPlayResX: 1920\nPlayResY: 1080\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\nStyle: C,Baloo 2,150,&H00FFFFFF,&H0036128C,&H0036128C,1,3,20,0,1,90,90,80\n[Events]\nFormat: Layer,Start,End,Style,Text\n"+"".join(f"Dialogue: 0,{tc(a)},{tc(b)},C,{{\\fad(120,100)\\fscx70\\fscy70\\t(0,140,\\fscx100\\fscy100)}}{x}\n" for a,b,x in A))
 env=np.sqrt(np.convolve(v**2,np.ones(4800)/4800,"same"));duck=1/(1+np.clip(env/.05,0,1)*1.3);w=np.minimum(1,(N-np.arange(N))/SR/.8);m=v+fx+(mus+amb)*duck;d=lambda n:np.concatenate([np.zeros(n),mus[:-n]])*duck*.35
 sf.write("out/raw.wav",np.stack([(m+d(530))*w,(m+d(790))*w],1).astype(np.float32),SR,subtype="FLOAT")
 ff("-i","out/raw.wav","-af","loudnorm=I=-14:TP=-1.5:LRA=11","-ar",SR,"out/mix.wav")
