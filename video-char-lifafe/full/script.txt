@@ -1,0 +1,116 @@
+# ₹10,000 के चार लिफ़ाफ़े: poora video | speaker|text|gap|bhaav   N=narrator H=रवि K=काका G=पड़ोसी S=थोक वाला B=छात्र W=छात्रा P=कॉलेज सर
+@hook
+N|एक लड़का। दस हज़ार रुपये। और, चार लिफ़ाफ़े।|0.35|mysterious, slow, gripping storyteller
+N|तीन लिफ़ाफ़े, उसके काम के थे। पर चौथे पर, लाल धागा बँधा था।|0.3|mysterious, tense storyteller
+K|इसे कभी मत खोलना, बेटा!|0.35|old man, strict stern warning
+N|उस चौथे लिफ़ाफ़े में ऐसा क्या था, जिसने रवि की पूरी ज़िंदगी बदल दी?|2.2|suspenseful storyteller, curious
+@mohalla
+H|दस हज़ार रुपये! बस इसी से, मैं अपना धंधा खड़ा करूँगा।|0.35|thrilled, proud, big smile, energetic
+G|अरे रवि! इतने में तो, चाय की दुकान भी नहीं खुलती!|1.3|mocking, laughing, loud street tease
+H|हँस लो भाई, हँस लो। पर काका के पास, एक तरकीब है।|0.45|smiling back, calm confidence
+@kaka
+H|काका! दस हज़ार हैं मेरे पास। पूरे का माल उठा लूँ?|0.3|excited, eager young man
+K|पूरे का? बेटा, जो पूरी नाव माल से भर देता है, वो सबसे पहले डूबता है।|0.45|wise old man, amused then serious
+K|ले बेटा, चार लिफ़ाफ़े। तीन से धंधा कर। और चौथा, कभी मत खोलना!|0.45|warm old man, caring, then suddenly strict
+K|पहला लिफ़ाफ़ा, माल का। इसमें छह हज़ार।|0.3|warm old man, explaining patiently
+K|दूसरा, पैकिंग और भाड़े का। पंद्रह सौ।|0.3|warm old man, explaining patiently
+K|तीसरा, ग्राहक लाने का। पाँच सौ।|0.35|warm old man, explaining patiently
+H|और चौथा? इसमें क्या है काका?|0.3|curious, leaning in
+K|इसमें दो हज़ार हैं। पर इसे भूल जा। समझ, ये पैसा है ही नहीं।|0.4|serious old man, low voice
+H|भूल जाऊँ? काका, ऐसा क्या राज़ है इसमें?|0.4|surprised, very curious
+K|जिस दिन सही वक़्त आएगा, तुझे ख़ुद पता चल जाएगा।|1.2|mysterious old man, soft smile
+@mandi
+N|अगली सुबह, रवि पहुँचा थोक मंडी।|0.35|bright lively storyteller
+H|भैया, ये टी-शर्ट कितने की है?|0.25|cheerful, curious
+S|एक सौ बीस की एक। पचास लोगे, तो सीधा छह हज़ार।|0.3|busy shopkeeper, quick business talk
+H|वाह! चटक रंग, बड़े-बड़े डिज़ाइन! यही तो बिकेंगे। पैक कर दो!|0.3|very excited, overconfident
+S|अरे, कॉलेज के लड़कों से पूछ तो लिया ना, उन्हें क्या चाहिए?|0.3|doubtful shopkeeper, friendly caution
+H|पूछना क्या है भैया? मुझे सब पता है!|0.45|cocky, laughing, overconfident
+N|बस। यही थी, रवि की पहली ग़लती।|0.9|slow, grave storyteller
+@thela
+N|पचास टी-शर्ट, एक ठेला, और ढेर सारा भरोसा।|0.3|playful storyteller
+H|आ जाओ, आ जाओ! दो सौ की टी-शर्ट, सिर्फ़ दो सौ!|0.35|street vendor shouting loudly, energetic
+N|पहले ही दिन, सात टी-शर्ट बिक गईं।|0.3|happy storyteller
+H|सात! एक पर अस्सी का फ़ायदा। मतलब पाँच सौ साठ रुपये, एक दिन में!|0.3|thrilled, counting, amazed
+H|काका तो, यूँ ही डरा रहे थे।|0.45|smug, chuckling
+N|दूसरे दिन, चार। तीसरे दिन, दो। और फिर, एक भी नहीं।|1.3|storyteller, slowly turning sad
+@bees
+N|बीस दिन बाद, आधा माल वैसे का वैसा पड़ा था।|0.35|sad, slow storyteller
+H|पच्चीस टी-शर्ट। मेरे तीन हज़ार रुपये, यहीं अटक गए।|0.35|worried, tired, low voice
+G|क्यों रवि सेठ! दुकान चल रही है, या दौड़ रही है?|1.2|mocking, laughing tease
+H|और जो पैसा आया था, वो घर के ख़र्च में निकल गया।|0.35|ashamed, sad, sighing
+H|अब बचा है, सिर्फ़ ये। चौथा लिफ़ाफ़ा।|0.9|low, tense, almost whisper
+@raat
+N|रात के दो बजे। कमरे में सिर्फ़ रवि था, और वो लाल धागा।|0.5|hushed, suspenseful storyteller
+H|दो हज़ार रुपये हैं इसमें। एक बार खोल लूँ? किसी को क्या पता चलेगा?|0.5|whispering, tempted, nervous
+H|बस, एक गाँठ ही तो है।|1.6|whispering, trembling
+K|इसे भूल जा, बेटा। समझ, ये पैसा है ही नहीं।|0.5|distant memory, soft old man
+H|नहीं! काका ने, मुझ पर भरोसा किया है।|1.0|sudden, firm, emotional
+@lautna
+N|सुबह होते ही, वो सीधा काका के पास पहुँचा।|0.35|gentle storyteller
+H|काका, मुझसे नहीं होगा। ये लो अपना लिफ़ाफ़ा। मैं हार गया।|0.7|broken, close to tears
+K|खोला इसे?|0.5|old man, quiet serious question
+H|नहीं काका। मन तो बहुत किया। पर नहीं खोला।|0.5|honest, emotional
+K|तो फिर तू हारा कहाँ है, पगले?|0.5|old man, warm loving chuckle
+K|एक बात बता। जो माल नहीं बिका, उसके बारे में किसी ग्राहक से पूछा?|0.35|wise old man, gently probing
+H|नहीं काका। पूछा तो नहीं।|0.35|embarrassed, realizing
+K|और वो तीसरा लिफ़ाफ़ा? ग्राहक वाला?|0.3|old man, raising eyebrow
+H|वो तो, मैंने खोला ही नहीं। लगा, उसकी ज़रूरत ही नहीं है।|0.4|embarrassed, guilty
+K|बेटा, माल दुकान से नहीं बिकता। ग्राहक के मन से बिकता है। जा, पहले पूछ!|0.9|wise old man, passionate, inspiring
+@poochna
+N|उस दिन रवि ने कुछ नहीं बेचा। सिर्फ़ पूछा।|0.35|hopeful storyteller
+H|भाई, एक बात बताओ। ये टी-शर्ट क्यों नहीं ली?|0.3|polite, curious, humble
+B|भैया, इतना चटक कौन पहनेगा? कॉलेज में तो सादा चलता है।|0.3|college boy, laughing casually
+W|और साइज़ भी बड़ा है। काला या सफ़ेद हो, तो मैं अभी दो ले लूँ!|0.35|college girl, cheerful, frank
+H|सादा। काला, सफ़ेद। और, सही साइज़।|0.35|noting down, thoughtful
+N|तीन दिन में, रवि ने साठ लोगों से पूछा।|0.3|energetic storyteller
+H|चालीस लोगों ने, एक ही बात कही! सादी टी-शर्ट!|0.8|excited discovery, eyes wide
+@nikaal
+H|पर काका, इस पुराने माल का क्या करूँ?|0.3|worried, asking
+K|इसे लागत पर निकाल दे। अटका हुआ पैसा, सबसे महँगा पैसा होता है।|0.4|wise old man, firm advice
+H|दो लो, दो सौ चालीस में! सिर्फ़ आज, सिर्फ़ आज!|0.35|street vendor shouting loudly, energetic
+N|दो दिन में, सारा पुराना माल निकल गया।|0.3|happy storyteller
+H|मेरे तीन हज़ार, वापस हाथ में!|0.9|relieved, joyful
+@order
+N|इस बार रवि ने, पहले ऑर्डर लिए। माल बाद में उठाया।|0.35|confident storyteller
+H|पचास रुपये एडवांस दो, नाम लिखवाओ, और परसों टी-शर्ट ले जाओ!|0.35|confident, friendly, energetic
+N|तीसरे लिफ़ाफ़े के पाँच सौ से, उसने पर्चे छपवाए। और कॉलेज के गेट पर बाँट दिए।|0.35|lively storyteller
+N|शाम तक, चालीस ऑर्डर!|0.4|excited storyteller
+H|तीन हज़ार मेरे, दो हज़ार एडवांस के। और माल चाहिए, अड़तालीस सौ का। काम हो गया!|0.4|calculating, then delighted
+N|चालीस की चालीस बिकीं। एक भी नहीं बची।|0.3|proud storyteller
+H|बत्तीस सौ का मुनाफ़ा!|0.6|shouting with joy
+N|फिर वो यही करता रहा। पहले पूछो, फिर ऑर्डर लो, और फिर माल उठाओ।|1.0|rhythmic, confident storyteller
+@phone
+N|और फिर एक दिन, फ़ोन बजा।|1.0|suspenseful storyteller
+P|रवि? कॉलेज के फ़ेस्ट के लिए, सौ टी-शर्ट चाहिए। चार दिन में। दे पाओगे?|0.3|college teacher on phone, formal, brisk
+H|सौ? हाँ सर! बिल्कुल हो जाएगा!|0.6|shocked, then thrilled
+H|सौ टी-शर्ट, मतलब बारह हज़ार का माल। और मेरे पास हैं, सिर्फ़ दस हज़ार।|0.4|worried, calculating
+H|दो हज़ार कम हैं। दो हज़ार…|1.6|slow realization, whispering
+@kholna
+K|आ गया वो दिन। खोल इसे।|0.5|old man, soft, proud, emotional
+H|पर काका, आपने तो कहा था, कभी मत खोलना!|0.4|confused, surprised
+K|डर के मारे मत खोलना, बेटा। मौक़े के लिए खोलना।|0.9|wise old man, slow, deeply meaningful
+N|काँपते हाथों से, रवि ने वो लाल धागा खोला।|2.0|hushed, suspenseful storyteller
+H|दो हज़ार रुपये। और, एक चिट्ठी?|0.7|surprised, soft
+@chitthi
+K|रवि बेटा। चालीस साल पहले, मेरे पिताजी ने भी, मुझे चार लिफ़ाफ़े दिए थे।|0.5|old man reading a letter, nostalgic, tender
+K|मैंने चौथा, तीसरे ही दिन खोल दिया था। और मेरी पहली दुकान, डूब गई।|0.6|old man, regretful, emotional
+K|अगर तू ये चिट्ठी, सही दिन पढ़ रहा है, तो तू मुझसे बड़ा व्यापारी है।|1.2|old man, proud, voice trembling with love
+H|काका, आपने ये कभी बताया क्यों नहीं?|0.4|crying softly, emotional
+K|बता देता, तो तू सीखता नहीं। चल, अब रो मत। माल उठा!|1.0|old man, loving, then playful
+@jeet
+N|चार दिन बाद, सौ की सौ टी-शर्ट, कॉलेज पहुँच गईं।|0.35|triumphant storyteller
+N|बीस हज़ार की बिक्री। आठ हज़ार का मुनाफ़ा!|0.5|triumphant, excited storyteller
+G|रवि भाई! वो, मेरे लड़के को भी काम पर रख लो ना!|0.3|sheepish, flattering, polite
+H|रख लूँगा चाचा। पर पहले, उसे चार लिफ़ाफ़े दूँगा!|1.0|laughing warmly, confident
+@dukan
+N|छह महीने बाद, काका की दुकान के ठीक सामने, एक नई दुकान खुली।|0.4|warm, happy storyteller
+K|अरे वाह बेटा! नाम क्या रखा है?|0.35|old man, delighted, proud
+H|चौथा लिफ़ाफ़ा!|1.6|proud, emotional, smiling
+@seekh
+H|तो याद रखना। पहला लिफ़ाफ़ा, माल का। पर पूरा पैसा, माल में कभी मत डालना।|0.3|friendly, talking to viewer, sincere
+H|दूसरा, पैकिंग और भाड़े का। क्योंकि छोटे ख़र्चे ही, बड़ी चोट देते हैं।|0.3|friendly, talking to viewer, sincere
+H|तीसरा, ग्राहक का। पहले पूछो, फिर ख़रीदो।|0.3|friendly, talking to viewer, confident
+H|और चौथा, हिम्मत का। इसे डर में नहीं, मौक़े पर खोलना।|0.5|heartfelt, inspiring
+H|अब आप बताओ। आपके पास दस हज़ार हों, तो पहला लिफ़ाफ़ा किस धंधे का होगा? कमेंट में लिखना!|0.4|friendly, curious, smiling
+H|और ये कहानी उस दोस्त को ज़रूर भेजना, जो अपना धंधा शुरू करना चाहता है।|2.0|warm, friendly, smiling

@@ -28,3 +28,7 @@ Stock (Pexels): 15534764, 29625844, 31485217. The hero image is not kept in the 
 ## Final-style 3D sample
 
 `final/` holds a 27 s sample with a livelier hero: he walks, gestures and talks to the camera. From `final/`, make the voices into `audio/`, run `python ../assemble.py`, then from here `DIR=final NAME=char-lifafe-3d-final-sample bash build3d.sh`.
+
+## Full 3D video
+
+`full/` is the complete story (98 lines, every line has its own shot in `full/scenes.js`). From `full/`: `python voice.py 107`, `python ../pick.py 0,1,...`, `python ../assemble.py`. Then from here `DIR=full NAME=char-lifafe-3d-full bash build3d.sh`.

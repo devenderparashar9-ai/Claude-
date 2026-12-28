@@ -29,7 +29,7 @@ const stub=(()=>{const g=headG.clone(),p=g.attributes.position,c=[];for(let i=0;
 const surf=(x,y)=>Math.sqrt(Math.max(0,1-(x/R/.97)**2-(y/R/1.04)**2))*R*HZ;
 const FEM=['w1','w2','maa','bua','neha'];
 function hand(m){const g=new T.Group();g.add(sp(m,[0,0,0],[15,17,11]));for(let i=0;i<4;i++)g.add(cap(m,4.6,9,[-9.5+i*6.3,-17+Math.abs(i-1.5)*1.6,2],[.25,0,(i-1.5)*.09]));g.add(cap(m,5,9,[15,-3,5],[0,0,.75]));return g}
-function build(who,p){const G=new T.Group(),fem=FEM.includes(who),sk=skin(p.skin),top=cloth(p.top),leg=cloth(p.leg),A={who,fem,p,G};
+function build(who,p){who=p.like||who;const G=new T.Group(),fem=FEM.includes(who),sk=skin(p.skin),top=cloth(p.top),leg=cloth(p.leg),A={who,fem,p,G};
  A.body=new T.Group();G.add(A.body);A.legs=[];
  if(!fem)for(const q of[0,1]){const sh=new T.Group(),m=mat(p.shoe,.45,{clearcoat:.3});sh.add(sp(m,[0,3,10],[17,13,31]),sp(m,[0,8,-8],[15,15,16]),mesh(new RoundedBoxGeometry(35,7,62,4,3),mat('#e9e4da',.7),[0,-6,9]));G.add(sh);A.legs.push(sh)}
  if(fem){const rad=y=>y<150?58+22*((150-y)/150)**1.3:y<215?58-8*Math.sin((y-150)/65*Math.PI):58-(y-215)*.12;A.body.add(lathe([[0,4],[78,5],[81,14],[72,70],[60,140],[51,185],[57,235],[52,272],[34,293],[17,303],[0,305]],top));
