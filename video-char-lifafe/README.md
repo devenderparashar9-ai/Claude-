@@ -13,3 +13,14 @@ Needs Node with `@napi-rs/canvas`, ffmpeg, and Python with `torch==2.9.1 voxcpm 
 ## 3D version
 
 `bash build3d.sh` renders the same story with 3D characters and sets (output `out/char-lifafe-3d-1080p.mp4`). It also needs `three`, `esbuild` and `playwright` (Chromium) on `NODE_PATH`. Models are in `chars3d.js`, sets and props in `web3d.js`. `node render3d.js still <dir> 6.6,20` writes single frames for a quick check.
+
+## Realistic sample
+
+`real/` turns one still of the hero into moving shots (depth layers, breathing, small head and hand movement) and cuts them with stock footage.
+
+1. `python real/depth.py image.png depth.npy`
+2. `node real/text.js <out>`
+3. With `IMG`, `DEP`, `OUT` and `ST` (stock folder) set: `python real/make.py part 0 1 2 3 4 5 6`, then `python real/make.py audio`
+4. Join `s0.mp4` to `s6.mp4` and mux `mix.wav` as in `build3d.sh`
+
+Stock (Pexels): 15534764, 29625844, 31485217. The hero image is not kept in the repository.

@@ -1,0 +1,4 @@
+// saaf film jaise title PNG
+const {createCanvas,GlobalFonts}=require('@napi-rs/canvas'),fs=require('fs');GlobalFonts.registerFromPath(__dirname+'/../fonts/Baloo2.ttf','Baloo');
+const T={a:['₹10,000',190,'#ffd45a',960,900],b:['खोलना मत!',150,'#ffffff',1420,240],c:['बंद पैसा… किस काम का?',104,'#ffffff',1290,960],d:['20 दिन बाद…',140,'#ffffff',960,930],e:['आधा माल अटका',128,'#ff8a75',960,940],f:['अंदर क्या था?',150,'#ffd45a',1400,240]};
+for(const k in T){const[s,z,col,x,y]=T[k],c=createCanvas(1920,1080),g=c.getContext('2d');g.font=`800 ${z}px Baloo`;g.textAlign='center';g.textBaseline='middle';g.shadowColor='rgba(0,0,0,.75)';g.shadowBlur=26;g.shadowOffsetY=6;g.lineJoin='round';g.lineWidth=z*.075;g.strokeStyle='rgba(15,8,5,.85)';g.strokeText(s,x,y);g.shadowColor='transparent';g.fillStyle=col;g.fillText(s,x,y);fs.writeFileSync(`${process.argv[2]}/t_${k}.png`,c.toBuffer('image/png'))}
