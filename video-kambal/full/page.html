@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>90 दिन की ठंड: Flow prompts</title>
+<meta name="claude:search" content="A checklist of 24 video prompts in Hindi and English for a blanket shop story film. Each card has the narration line, the prompt with a copy button, a thing to check and a done button. Royal blue and maroon, phone friendly.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Mukta:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1130);--ink:light-dark(#14183a,#eef0ff);--band:#1c2f9c;--soft:light-dark(#e8ebff,#1a2150);--acc:light-dark(#8c1236,#ff8fab);--btn:#8c1236}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,"Noto Sans Devanagari",sans-serif;overflow-x:clip}
+h1,h2,b.n{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.1;margin:0}
+header{background:var(--band);color:#fff;padding:32px max(16px,calc(50vw - 560px)) 28px}
+h1{font-size:clamp(32px,7vw,52px);font-weight:800;max-width:14ch}
+header ol{margin:18px 0 0;padding-inline-start:1.3em;max-width:62ch}
+.prog{position:sticky;top:0;z-index:2;background:var(--btn);color:#fff;padding:10px max(16px,calc(50vw - 560px));font-weight:600}
+.prog i{display:block;height:8px;background:#ffffff40;margin-top:6px}.prog i span{display:block;height:100%;width:0;background:#fff}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;padding:20px max(16px,calc(50vw - 560px)) 48px}
+article{background:var(--soft);padding:18px;display:flex;flex-direction:column;gap:10px}
+article.done{opacity:.55}
+h2{font-size:23px;display:flex;gap:10px;align-items:baseline}b.n{color:var(--acc);font-size:26px}
+p{margin:0}.vo{font-style:normal}.tip{font-size:15px}.tip strong{color:var(--acc)}
+.pr{background:var(--bg);padding:12px;font-size:14px;line-height:1.5;user-select:all;overflow-wrap:anywhere;flex:1}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+button{min-height:46px;font:600 16px Mukta,sans-serif;padding:0 18px;border:2px solid var(--btn);background:var(--btn);color:#fff;cursor:pointer;flex:1 1 140px}
+button.d{background:transparent;color:var(--ink);border-color:currentColor}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style></head><body>
+<header><h1>90 दिन की ठंड: 24 clips</h1>
+<ol><li>Flow में Ingredients to Video चुनो, 16:9 और 8 सेकंड रखो।</li><li>बिना चश्मे वाली अपनी photo डालो (सिर्फ F5 में नहीं)।</li><li>Prompt copy करके paste करो और clip बनाओ।</li><li>Download में 1080p चुनो, न मिले तो 720p। File का नाम F1, F2... रखो।</li></ol></header>
+<div class="prog"><span id="cnt">0 / 24 clips बन गईं</span><i><span id="bar"></span></i></div>
+<main id="list"></main>
+<script>{
+const D=/*DATA*/;
+const K='kambal-done';let done={};try{done=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const list=document.getElementById('list');
+list.innerHTML=D.map((d,i)=>`<article id="${d.id}"><h2><b class="n">${d.id}</b>${d.name}</h2><p class="vo">आवाज़: “${d.line}”</p><p class="pr">${d.text}</p><p class="tip"><strong>देखना:</strong> ${d.check}</p><div class="row"><button data-c="${i}">Prompt copy करो</button><button class="d" data-d="${d.id}">बन गई</button></div></article>`).join('');
+const show=()=>{let n=0;for(const d of D){const on=!!done[d.id];n+=on;const a=document.getElementById(d.id);a.classList.toggle('done',on);const b=a.querySelector('.d');b.textContent=on?'वापस खोलो':'बन गई';b.setAttribute('aria-pressed',on)}
+document.getElementById('cnt').textContent=n+' / '+D.length+' clips बन गईं';document.getElementById('bar').style.width=n/D.length*100+'%'};
+list.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.c){try{await navigator.clipboard.writeText(D[b.dataset.c].text);b.textContent='Copy हो गया'}catch(x){const r=document.createRange();r.selectNodeContents(b.closest('article').querySelector('.pr'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Select हो गया, अब copy करो'}setTimeout(()=>b.textContent='Prompt copy करो',2000)}
+else{done[b.dataset.d]=!done[b.dataset.d];try{localStorage.setItem(K,JSON.stringify(done))}catch(x){}show()}});
+show();
+}</script></body></html>
