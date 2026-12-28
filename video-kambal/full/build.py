@@ -1,6 +1,6 @@
 """python build.py            env: CLIPS = original Flow clips (sound), HD = sharpened clips, STOCK = <pexels id>.mp4   -> out/video.mp4
 python build.py plan        only prints the scene times"""
-import sys,os,re,json,glob,subprocess,numpy as np,librosa,soundfile as sf
+import sys,os,re,json,glob,itertools,subprocess,numpy as np,librosa,soundfile as sf
 from concurrent.futures import ThreadPoolExecutor
 SR=48000;FPS=24;CL,HD,ST=(os.environ[k] for k in("CLIPS","HD","STOCK"));os.makedirs("out/s",exist_ok=True);rng=np.random.default_rng(33)
 src=open("../build.py").read();exec(src[src.index("def tight"):src.index('os.makedirs("out"')])
@@ -8,6 +8,16 @@ src=open("../sound.py").read();exec(src[src.index("T=lambda"):src.index("v=np.ze
 PICK={10:90,25:90,35:90};MAP=json.load(open("clips.json"));W={}
 for f in sorted(glob.glob("out/w[0-9]*.json"),key=len):W|=json.load(open(f))
 VIS={str(i):str(i) for i in range(1,5)}|{l.split("|")[0]:l.split("|")[1] for l in open("script.txt",encoding="utf8") if "|" in l and l[0]!="#"}
+LINE={i+1:l.strip().split("|")[1] for i,l in enumerate(open("../script.txt",encoding="utf8"))}|{int(l.split("|")[0]):l.strip().split("|")[3] for l in open("script.txt",encoding="utf8") if "|" in l and l[0]!="#"}
+TIED="में पर की के का को ने से है हैं हो सा लाख हज़ार सौ वालों".split()   # words that must not start a caption line
+STOP={}                                                              # word numbers after which the speaker pauses
+for n,l in LINE.items():
+    STOP[n]=set();i=-1
+    for w in l.replace("..."," ... ").split():
+        if w=="...":STOP[n].add(i)
+        else:
+            i+=1
+            if w[-1] in ",.!?।":STOP[n].add(i)
 LATE={"2","F2","F4","F7","F9","F11","F16","F18","F20","F23"}          # payoff is at the end of the clip
 # scene -> [visual@start, (word that triggers the cut, visual@start), ...]; "+" = same shot, punched in
 CUTS={1:["1@0",("गोदाम","+")],2:["2@2",("शोरूम","+")],3:["3@.4",("उसने","+")],4:["4@.3",("क्योंकि","+")],5:["F1@.6",("छोटे","+")],6:["F2",("दिमाग","+")],
@@ -74,13 +84,16 @@ tc=lambda q:f"{int(q//3600)}:{int(q//60%60):02d}:{q%60:05.2f}"
 E=[];ev=lambda l,a,b,st,x:E.append(f"Dialogue: {l},{tc(a)},{tc(b)},{st},{x}")
 clean=lambda w:re.sub(r"[,.।]+$","",w)
 for s in S:
-    w=W[str(s["n"])];g=[[]]
+    w=W[str(s["n"])];size=lambda z:sum(len(q[0])+1 for q in z)-1;seg=[[]]
     for i,q in enumerate(w):
-        g[-1].append(q)
-        if re.search(r"[,.!?।]$",q[0]) and len(g[-1])>1 or len(g[-1])>=5 or sum(len(z[0])+1 for z in g[-1])>=22:g.append([])
-    g=[z for z in g if z]
-    for i in range(len(g)-1,0,-1):
-        if len(g[i])==1 and len(g[i-1])<5:g[i-1]+=g.pop(i)
+        seg[-1].append(q)
+        if i in STOP[s["n"]]:seg.append([])
+    seg=[z for z in seg if z];g=[]
+    for i in range(len(seg)-1):                                      # a flash of one word joins the next phrase
+        if len(seg[i])==1 and seg[i+1][0][1]-seg[i][0][1]<.4 and size(seg[i])+size(seg[i+1])<=24:seg[i+1]=seg[i]+seg[i+1];seg[i]=[]
+    for z in filter(None,seg):                                       # even lines, never an orphan word
+        k=-(-size(z)//25);best=min(itertools.combinations(range(1,len(z)),k-1),key=lambda c:max(size(z[p:q]) for p,q in zip((0,)+c,c+(len(z),)))+sum(7*(z[p][0] in TIED) for p in c))
+        g+=[z[p:q] for p,q in zip((0,)+best,best+(len(z),))]
     for i,z in enumerate(g):
         end=g[i+1][0][1] if i+1<len(g) else z[-1][2]+.3
         if end-z[-1][2]>.7:end=z[-1][2]+.35
@@ -105,7 +118,7 @@ PlayResX: 1920
 PlayResY: 1080
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV
-Style: Cap,{F},118,&H00FFFFFF,&H00100A0A,&H80000000,1,7,3,2,120,120,40
+Style: Cap,{F},168,&H00FFFFFF,&H00100A0A,&H80000000,1,9,3,2,60,60,20
 Style: Card,{F},150,&H00FFFFFF,&H001E1A18,&H001E1A18,3,22,0,7,90,90,70
 Style: Title,{F},290,&H0000D8FF,&H00100A0A,&H80000000,1,9,5,2,60,60,0
 Style: Sub,{F},120,&H00FFFFFF,&H00100A0A,&H80000000,1,6,3,2,60,60,0
@@ -114,7 +127,8 @@ Style: Box,{F},20,&H00000000,&H00000000,&H00000000,1,0,0,7,0,0,0
 Format: Layer,Start,End,Style,Text
 """+"\n".join(E)+"\n")
 if "ass" in sys.argv:raise SystemExit
-with ThreadPoolExecutor(4) as p:list(p.map(shot,C))
+if "sound" not in sys.argv:
+    with ThreadPoolExecutor(4) as p:list(p.map(shot,C))
 # ---------- sound
 N=int(D*SR);v,fx,mus,amb=(np.zeros(N) for _ in range(4))
 def track(f,o,L):
