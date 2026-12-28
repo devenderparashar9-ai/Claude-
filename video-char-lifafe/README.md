@@ -9,3 +9,7 @@ Needs Node with `@napi-rs/canvas`, ffmpeg, and Python with `torch==2.9.1 voxcpm 
 3. `python assemble.py`, then `bash build.sh` (output in `out/`)
 
 `refs/` holds computer-designed voices. Music and effects are synthesized in `sound.py`. Fonts: Baloo 2 and Kalam (SIL OFL).
+
+## 3D version
+
+`bash build3d.sh` renders the same story with 3D characters and sets (output `out/char-lifafe-3d-1080p.mp4`). It also needs `three`, `esbuild` and `playwright` (Chromium) on `NODE_PATH`. Models are in `chars3d.js`, sets and props in `web3d.js`. `node render3d.js still <dir> 6.6,20` writes single frames for a quick check.

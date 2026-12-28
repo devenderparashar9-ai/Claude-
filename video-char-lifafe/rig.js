@@ -22,7 +22,7 @@ const WHO={
  mohany:{skin:'#b77f52',top:'#f3ead6',leg:'#f3ead6',shoe:'#6b3d22',hair:'#2a201c'},
  sohan:{skin:'#c98d5e',top:'#e8662e',leg:'#2f3550',shoe:'#f4f1ea',hair:'#1a1210'},
  sohano:{skin:'#b98259',top:'#8b8f98',leg:'#4a4a55',shoe:'#4b3a30',hair:'#77706b'},
- ravi:{skin:'#c98d5e',top:'#2f7fd1',leg:'#39414f',shoe:'#f4f1ea',hair:'#1f1512'},
+ ravi:{skin:'#c68a64',top:'#d9c6ad',leg:'#262a35',shoe:'#f4f1ea',hair:'#17110f'},
  kaka:{skin:'#a56a42',top:'#efe6d2',leg:'#e9dfc8',shoe:'#7a4a2b',hair:'#f0eee9'},
  maa:{skin:'#c58a5c',top:'#c2446a',leg:'#c2446a',shoe:'#7a4a2b',hair:'#2a1d1a'},
  seth:{skin:'#bd8456',top:'#7b3fa0',leg:'#2e2a33',shoe:'#1c1a1f',hair:'#15100f'},
