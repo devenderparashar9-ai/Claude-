@@ -7,5 +7,6 @@ for n in map(int,sys.argv[1].split(",")):
     B=[]
     for f in sorted(glob.glob(f"audio/t{n:03d}_*.wav"))+([f"audio/r{n:03d}.wav"] if "keep" in sys.argv else []):
         y,_=librosa.load(f,sr=16000);h="".join(x.text for x in m.transcribe(y,language="hi",beam_size=3,condition_on_previous_text=False)[0]);r=difflib.SequenceMatcher(None,nz(L[n][1]),nz(h)).ratio();B.append((r,f));print("P",n,round(r,2),round(len(y)/16000,1),f[-7:],h,flush=True)
+    if not B:continue
     b=max(B);print("  chuna",b,flush=True)
     if "/t" in b[1]:shutil.copy(b[1],f"audio/r{n:03d}.wav")
