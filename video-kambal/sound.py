@@ -18,8 +18,8 @@ def boom(d=1.6):t=T(d);return np.sin(2*np.pi*(38*t+9*(1-np.exp(-t*9))))*np.exp(-
 def ding():t=T(.9);return sum(np.sin(2*np.pi*f*t)*np.exp(-t*7) for f in(1318,1976,2637))/3
 v=np.zeros(N);fx=np.zeros(N);mus=np.zeros(N);amb=np.zeros(N)
 for s in P["scenes"]:
-    x,r=librosa.load(s["voice"],sr=SR);x=librosa.effects.trim(x,top_db=38)[0];x=x*.085/np.sqrt(np.mean(x[np.abs(x)>.01]**2));add(v,x,s["vo_at"])
-    a=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",glob.glob(P["clips"]+"/"+s["clip"]+"*")[0],"-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True).stdout,np.float32)
+    x,r=librosa.load(s["voice"],sr=SR);x=x*.085/np.sqrt(np.mean(x[np.abs(x)>.01]**2));add(v,x,s["vo_at"])
+    a=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",glob.glob(P["clips"]+"/"+s["clip"]+"*")[0],"-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True).stdout,np.float32);a=np.concatenate([a,a[::-1]])
     a=a[int(s["in"]*SR):int((s["in"]+s["len"])*SR)].copy();a=np.clip(a,-.25,.25);a*=s["amb"]/np.sqrt(np.mean(a**2)+1e-9);k=int(.12*SR);a[:k]*=np.linspace(0,1,k);a[-k:]*=np.linspace(1,0,k);add(amb,a,s["at"])
 S=P["scenes"]
 def phrase(at,d,notes,g):
