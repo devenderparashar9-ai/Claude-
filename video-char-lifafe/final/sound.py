@@ -12,7 +12,7 @@ for t,k in sorted(e for f in sys.argv[1:] for e in json.load(open(f))):
     if k=="pop":
         if t-last<.09:continue
         last=t;add(fx,popx(.9+rng.random()*.35),t,.085)
-    else:add(fx,{"thud":thud,"cash":cashx,"rust":rust}[k](),t,{"thud":.4,"cash":.12,"rust":.16}[k])
+    elif k!="_":add(fx,{"thud":thud,"cash":cashx,"rust":rust}[k](),t,{"thud":.4,"cash":.12,"rust":.16}[k])
 for t in C[1:-1]+[L[0]["start"]*0+L[0]["dur"]*.4+C[0],C[1]+L[1]["dur"]*.46]:add(fx,whoosh(.32),t-.14,.06)
 b=crowd(C[3]);b*=.022/np.sqrt(np.mean(b**2)+1e-9);add(fx,b,0)
 for i in range(6):t=t_(.05);add(fx,noise(.05,150,1200)[:len(t)]*np.exp(-t*70),.12+i*.393,.10)
