@@ -7,7 +7,7 @@ src=open("../build.py").read();exec(src[src.index("def tight"):src.index('os.mak
 src=open("../sound.py").read();exec(src[src.index("T=lambda"):src.index("v=np.zeros")])
 PICK={10:90,25:90,35:90};MAP=json.load(open("clips.json"))
 VIS={str(i):str(i) for i in range(1,5)}|{l.split("|")[0]:l.split("|")[1] for l in open("script.txt",encoding="utf8") if "|" in l and l[0]!="#"}
-LATE={"F2","F4","F7","F9","F11","F16"}                       # payoff is at the end of the clip
+LATE={"F2","F4","F7","F9","F11","F16","F18","F20","F23"}                       # payoff is at the end of the clip
 CARD={9:[(.72,"5 किलो = ₹900")],10:[(.3,"₹900 + ₹100 भाड़ा"),(.7,"= ₹1,000")],11:[(.75,"थोक भाव ₹1,200")],12:[(.05,"टैग ₹3,000"),(.45,"बिका ₹2,200")],13:[(.72,"बचत सिर्फ ₹200-300")],14:[(.6,"चाहिए ₹5 लाख, हैं ₹3 लाख")],20:[(.65,"बिक्री ₹7.5 लाख")],21:[(.1,"मुनाफा ₹1.5 लाख")],24:[(.35,"माल ₹10 लाख"),(.72,"उधार ₹6 लाख")],29:[(.08,"1,000 में से 400 बिके"),(.5,"₹6 लाख फंस गए")],30:[(.7,"अभी बाकी ₹2 लाख")],34:[(.05,"मुनाफा ₹0"),(.7,"उधार खत्म")],37:[(.7,"सिर्फ 300 कंबल")],40:[(.68,"1. उधार पर दांव नहीं")],41:[(.05,"2. थोड़ा-थोड़ा, बार-बार"),(.55,"3. दिसंबर में ही निकालो")]}
 def ff(*a):return subprocess.run(["ffmpeg","-v","error","-y",*map(str,a)],check=True,capture_output=True).stdout
 def bars(f):
@@ -26,12 +26,13 @@ for n in range(1,LAST+1):
     S.append(dict(n=n,f=f,o=o,stock=stock,at=t,L=L,x=x,vo=t+lead,end=t+lead+len(x)/SR,slow=max(1,L/(raw-o-.04))));t+=L
 D=t;print("duration",round(D,1),"slowed:",{s["n"]:round(s["slow"],2) for s in S if s["slow"]>1.01})
 def shot(s):
-    k=round(s["L"]*FPS);out=f"out/s/{s['n']:02d}.mp4"
+    k=round(s["L"]*FPS);out=f"out/s/{s['n']:02d}.mp4";key=repr((s["f"],round(s["o"],3),k));kf=out[:-3]+"key"
+    if os.path.exists(kf) and open(kf).read()==key:return
     slow=f"minterpolate=fps={FPS*s['slow']:.4f}:mi_mode=mci:mc_mode=aobmc:vsbmc=1,setpts=N/{FPS}/TB," if s["slow"]>1.01 else ""
     if s["stock"]:pre="";sharp="";slow=f"setpts=PTS*{s['slow']:.4f}," if slow else ""
     else:
         a,b=bars(s["f"]);h=360-a-b;pre=f"crop=trunc({h}*16/9/2)*2:{h//2*2}:(iw-ow)/2:{a}," if a+b else "";sharp="unsharp=5:5:0.4,"
-    ff("-ss",s["o"],"-i",s["f"],"-an","-vf",f"{slow}{pre}scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,{sharp}fps={FPS},tpad=stop_mode=clone:stop=6,setsar=1,format=yuv420p","-frames:v",k,"-c:v","libx264","-preset","veryfast","-crf",13,out)
+    ff("-ss",s["o"],"-i",s["f"],"-an","-vf",f"{slow}{pre}scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,{sharp}fps={FPS},tpad=stop_mode=clone:stop=6,setsar=1,format=yuv420p","-frames:v",k,"-c:v","libx264","-preset","veryfast","-crf",13,out);open(kf,"w").write(key)
 with ThreadPoolExecutor(4) as p:list(p.map(shot,S))
 # ---------- sound
 N=int(D*SR);v,fx,mus,amb=(np.zeros(N) for _ in range(4))
