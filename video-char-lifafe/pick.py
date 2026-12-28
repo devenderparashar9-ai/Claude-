@@ -2,7 +2,7 @@
 import sys,glob,re,shutil,difflib,librosa
 from faster_whisper import WhisperModel
 m=WhisperModel("small",compute_type="int8",cpu_threads=4);nz=lambda s:re.sub(r"[^\u0904-\u0939\u093e-\u094c0-9]","",s.replace("़",""))
-L=[l.strip().split("|") for l in open("script.txt",encoding="utf8") if "|" in l and l[0]!="#"]
+L=[l.strip().split("|") for l in open("script.txt",encoding="utf8") if "|" in l and l[0]!="#"];L={int(q[4]) if len(q)>4 else i:q for i,q in enumerate(L)}
 for n in map(int,sys.argv[1].split(",")):
     B=[]
     for f in sorted(glob.glob(f"audio/t{n:03d}_*.wav"))+([f"audio/r{n:03d}.wav"] if "keep" in sys.argv else []):

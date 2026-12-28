@@ -85,7 +85,7 @@ const Z=require('./scenes');window.K=K;window.Z=Z;
 let TL,vg,cvs,c;const imgs=async p=>{const i=new Image();i.src=p;await i.decode();return i};
 window.init=async()=>{for(const[n,f]of[['Baloo','Baloo2.ttf'],['Kalam','Kalam-Bold.ttf']]){const F=new FontFace(n,`url(/fonts/${f})`,n==='Baloo'?{weight:'400 800'}:{weight:'400 800'});await F.load();document.fonts.add(F)}
  TL=await(await fetch('/timeline.json')).json();cvs=document.createElement('canvas');cvs.width=W;cvs.height=H;c=cvs.getContext('2d');vg=cv(W,H,v=>{const g=v.createRadialGradient(960,540,620,960,540,1180);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(20,5,15,.34)');v.fillStyle=g;v.fillRect(0,0,W,H)});return TL.dur};
-window.drawAt=async(G,q=.96)=>{const L=TL.lines;let n=0;while(n+1<L.length&&G>=L[n+1].cut)n++;const l=L[n],T=G-l.cut,D=(L[n+1]?L[n+1].cut:TL.dur)-l.cut;Z.now(G);const im=Z.need(n,T,D,l);Z.clip.img=im?await imgs('/clips/f/'+im):null;
- const S={G,T,D,n,d:l.dur+.12,u:K.cl(T/D),k:sp=>{const q=G-l.start;return l.sp===sp&&q>=0&&q<l.dur?l.env[Math.floor(q*30)]||0:0}};
- c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.filter='none';c.fillStyle='#000';c.fillRect(0,0,W,H);c.save();Z.V[n](c,S);c.restore();c.globalAlpha=1;c.drawImage(vg,0,0);if(T<.12&&n&&l.sec){c.globalAlpha=.5*(1-T/.12);c.fillStyle='#fff3d0';c.fillRect(0,0,W,H);c.globalAlpha=1}
+window.drawAt=async(G,q=.96)=>{const L=TL.lines;let n=0;while(n+1<L.length&&G>=L[n+1].cut)n++;const l=L[n],T=G-l.cut,D=(L[n+1]?L[n+1].cut:TL.dur)-l.cut;Z.now(G);const im=Z.need(l.id??n,T,D,l);Z.clip.img=im?await imgs('/clips/f/'+im):null;
+ const S={G,T,D,n:l.id??n,d:l.dur+.12,u:K.cl(T/D),k:sp=>{const q=G-l.start;return l.sp===sp&&q>=0&&q<l.dur?l.env[Math.floor(q*30)]||0:0}};
+ c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.filter='none';c.fillStyle='#000';c.fillRect(0,0,W,H);c.save();Z.V[l.id??n](c,S);c.restore();c.globalAlpha=1;c.drawImage(vg,0,0);if(T<.12&&n&&l.sec){c.globalAlpha=.5*(1-T/.12);c.fillStyle='#fff3d0';c.fillRect(0,0,W,H);c.globalAlpha=1}
  const b=await new Promise(r=>cvs.toBlob(r,'image/jpeg',q));await fetch('/frame',{method:'POST',body:b});return 1};

@@ -3,7 +3,7 @@ import json,sys,numpy as np,soundfile as sf,librosa
 src=open("../sound.py").read();SR=48000;TL=json.load(open("timeline.json"));L=TL["lines"];DUR=TL["dur"];N=int(DUR*SR);rng=np.random.default_rng(505)
 exec(src[src.index("t_=lambda"):src.index("L=TL[")]);exec(src[src.index("def whoosh"):src.index("last=-1")]);exec(src[src.index("def crowd"):src.index("def water")])
 v,s0=sf.read("audio/voice.wav");v=librosa.resample(v.astype(np.float32),orig_sr=s0,target_sr=SR);v=np.pad(v,(0,max(0,N-len(v))))[:N]
-C=[l["cut"] for l in L]+[DUR];E=[l["start"]+l["dur"] for l in L];mus=np.zeros(N);fx=np.zeros(N)
+C={l["id"]:l["cut"] for l in L};E={l["id"]:l["start"]+l["dur"] for l in L};mus=np.zeros(N);fx=np.zeros(N)
 # --- naya music: bansuri + tar + halki thaap (kafi/bhoopali)
 def bans(m,d):
     t=t_(d);f=hz(m)*(1+.006*np.sin(2*np.pi*5.2*t)*np.minimum(1,t/.35));p=2*np.pi*np.cumsum(f)/SR;br=noise(d,1500,5000)[:len(t)]*.05
@@ -29,17 +29,17 @@ def naya(d,root,bpm,mood="kh",drum=1):
 def bed(a,z,g,root=50,bpm=96,mood="kh",drum=1):x=naya(z-a,root,bpm,mood,drum);add(mus,x/np.sqrt(np.mean(x**2))*g,a)
 bed(0,C[4]+.6,.036,50,88,"ud")                      # hook
 bed(E[5]-.1,C[6]+.4,.030,52,112);bed(E[6]-.2,C[7]+.9,.030,52,104)
-bed(E[16]-.1,E[17]+.5,.034,50,104)                  # mandi ki subah
+bed(E[101]-.3,E[17]+.5,.034,50,104)                  # mandi ki subah
 bed(E[23]-.1,C[25]+.4,.034,53,112)                  # thela
-bed(E[29]-.5,E[30]+.3,.030,45,66,"ud",0)            # 20 din baad
+bed(E[105]-.3,E[30]+.3,.030,45,66,"ud",0)            # 20 din baad
 bed(E[34]-.1,E[35]+.4,.028,45,60,"ud",0);bed(E[37]-.1,C[38]+.6,.026,45,60,"ud",0)
-bed(E[39]-.1,E[40]+.3,.030,48,76,"ud",0)
+bed(E[106]-.1,E[40]+.3,.030,48,76,"ud",0)
 bed(E[49]-.1,E[50]+.4,.034,50,100)
 bed(E[61]-.2,E[62]+.2,.032,52,108);bed(C[69]-.4,C[70]+.2,.038,53,116)
-bed(C[78]-.6,C[79]+.5,.034,45,64,"ud",0)            # lifafa khulna
+bed(E[74]-.1,E[113]+.4,.034,48,112,"ud");bed(C[78]-.6,C[79]+.5,.034,45,64,"ud",0)            # lifafa khulna
 bed(C[80]-.3,E[82]+1.3,.026,46,62,"ud",0)           # chitthi
 bed(E[84]-.1,E[86]+.5,.040,53,118);bed(E[88]-.2,E[89]+.4,.036,50,92)
-bed(E[91]-.1,C[92]+.7,.040,50,100);bed(E[97]-.4,DUR,.040,50,100)
+bed(E[91]-.1,C[116]+.4,.036,50,100);bed(E[115]-.1,C[92]+.7,.040,50,100);bed(E[97]-.4,DUR,.040,50,100)
 e=np.sqrt(np.convolve(v**2,np.ones(4800)/4800,"same"));mus*=1/(1+np.clip(e/.05,0,1)*1.1)
 # --- SFX
 def rust():t=t_(.38);return noise(.38,1800,8000)[:len(t)]*np.abs(np.sin(2*np.pi*8*t))**2*np.exp(-t*3)
@@ -64,7 +64,7 @@ for i,l in enumerate(L):
     if i:add(fx,whoosh(.45 if l["sec"] else .26),l["cut"]-.13,.09 if l["sec"] else .025)
 def amb(a,z,g,f=crowd):x=f(z-a);x*=g/np.sqrt(np.mean(x**2)+1e-9);add(fx,x,a)
 def jhingur(d):t=np.arange(int(d*SR))/SR;return np.sin(2*np.pi*4300*t)*(np.sin(2*np.pi*17*t)>0)*(np.sin(2*np.pi*.8*t)>-.2)*np.minimum(1,t/.4)*np.minimum(1,(d-t)/.4)
-for a,z,g in((4,7,.018),(17,24,.022),(24,30,.020),(32,33,.012),(50,57,.017),(59,61,.020),(63,69,.017),(85,86,.032),(87,89,.014)):amb(C[a],C[z],g)
+for a,z,g in((4,7,.018),(17,24,.022),(24,30,.020),(110,67,.015),(32,33,.012),(50,57,.017),(59,61,.020),(63,66,.017),(67,69,.017),(85,86,.032),(87,89,.014)):amb(C[a],C[z],g)
 amb(C[35],C[38],.0045,jhingur)
 h,s1=sf.read("../audio/laugh.wav");h=librosa.resample(h.astype(np.float32),orig_sr=s1,target_sr=SR);h=librosa.effects.trim(h,top_db=30)[0];h*=.09/np.sqrt(np.mean(h**2))
 for n,P in((5,((0,.02,.7),(4.5,.12,.42),(-2,.22,.45))),(32,((0,.02,.6),))):

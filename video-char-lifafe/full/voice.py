@@ -7,7 +7,7 @@ def gen(t,ref,cap,seed):torch.manual_seed(seed);return np.asarray(m.generate(tex
 R={"S":"middle-aged Indian man, busy cloth wholesaler, gruff deep voice","B":"young Indian college boy, bright casual voice","W":"young Indian college girl, sweet cheerful voice","P":"Indian male college teacher, formal clear mature voice"}
 for k,d in R.items():
     if not os.path.exists(f"../refs/{k}.wav"):sf.write(f"../refs/{k}.wav",gen(f"({d})नमस्ते, कैसे हो आप? आज बाज़ार में बहुत भीड़ है, चलो अंदर बैठकर बात करते हैं।",None,90,5),SR);print("ref",k,flush=True)
-L=[l.strip().split("|") for l in open("script.txt",encoding="utf8") if "|" in l and l[0]!="#"];s=int(sys.argv[1]);W=list(map(int,sys.argv[2].split(","))) if len(sys.argv)>2 else range(len(L))
+L=[l.strip().split("|") for l in open("script.txt",encoding="utf8") if "|" in l and l[0]!="#"];L={int(q[4]):q for q in L};s=int(sys.argv[1]);W=list(map(int,sys.argv[2].split(","))) if len(sys.argv)>2 else list(L)
 for n in W:
     f=f"audio/t{n:03d}_{s}.wav"
     if os.path.exists(f) or (len(sys.argv)<3 and os.path.exists(f"audio/r{n:03d}.wav")):continue
