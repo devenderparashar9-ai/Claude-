@@ -43,7 +43,11 @@ const k3={
  phone:()=>sprite('phone',360,640,2.2,({T,mesh,RB,mat})=>{const g=new T.Group();g.add(mesh(new RB(304,584,26,6,13),mat('#23222b',.25,{metalness:.6,clearcoat:1})));g.add(mesh(new RB(276,554,4,4,2),mat('#0d1020',.1,{clearcoat:1}),[0,0,13]));g.rotation.y=-.12;return g}),
  stol(c,S){c.drawImage(K.dark('#8a4b26','#2a1208'),0,0);c.drawImage(once('st',()=>set3(1920,1080,null,(s,{T,mesh,RB})=>{const w=new T.MeshPhysicalMaterial({map:(t=>{t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(3,2);return t})(wood(T,'#b9793f','#5e3215')),roughness:.35,clearcoat:.5});s.add(mesh(new RB(3400,60,900,4,14),w,[0,-330,-150]));sun(s,T,-500,1500,900,1900,2.4);const p=new T.PointLight('#ffc878',1.6e6,3000,2);p.position.set(0,300,200);s.add(p)},0,.4)),0,0)}
 };
-k3.sprites=()=>{};
+k3.auto=()=>sprite('auto',620,470,2,({T,mesh,RB,mat,sp})=>{const g=new T.Group(),G=mat('#1f8a4c',.35,{clearcoat:1}),Y=mat('#f3b62c',.4,{clearcoat:1}),D=mat('#23222b',.6);
+ g.add(mesh(new RB(400,120,190,6,26),G,[20,-70,0]),mesh(new RB(400,44,206,6,20),Y,[30,148,0]),mesh(new RB(120,90,170,6,30),G,[-190,-50,0]),mesh(new RB(24,190,190,4,8),Y,[210,50,0]));for(const[x,z]of[[-120,86],[-120,-86],[60,86]])g.add(mesh(new RB(14,170,14,3,5),D,[x,50,z]));
+ g.add(mesh(new RB(150,100,150,5,18),mat('#7a2f2a',.7),[110,10,0]));g.add(mesh(new RB(10,120,160,3,4),new T.MeshPhysicalMaterial({color:'#bfe3f0',transparent:true,opacity:.35,roughness:.05}),[-150,60,0],null,[0,0,-.18]));
+ for(const x of[-190,150]){const w=mesh(new T.CylinderGeometry(50,50,30,32),D,[x,-138,70],null,[Math.PI/2,0,0]);g.add(w,mesh(new T.CylinderGeometry(24,24,34,24),mat('#cfd4d8',.25,{metalness:.8}),[x,-138,71],null,[Math.PI/2,0,0]))}g.add(sp(mat('#fff3c4',.2),[-252,-40,40],[10,18,18]));g.rotation.set(.06,-.22,0);return g});
+k3.put=put;k3.sprites=()=>{};
 const twod=K.item;
 Object.assign(K,{k3,ch:(c,o)=>ch3(c,o.who==='ravi'?{...o,top:1}:o,K.WHO),road:()=>k3.road(),
  cash:(c,x,y,s,r=0)=>{c.save();c.translate(x,y);c.scale(s,s);c.rotate(r);put(c,k3.cash());c.restore()},

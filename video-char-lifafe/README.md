@@ -24,3 +24,7 @@ Needs Node with `@napi-rs/canvas`, ffmpeg, and Python with `torch==2.9.1 voxcpm 
 4. Join `s0.mp4` to `s6.mp4` and mux `mix.wav` as in `build3d.sh`
 
 Stock (Pexels): 15534764, 29625844, 31485217. The hero image is not kept in the repository.
+
+## Final-style 3D sample
+
+`final/` holds a 27 s sample with a livelier hero: he walks, gestures and talks to the camera. From `final/`, make the voices into `audio/`, run `python ../assemble.py`, then from here `DIR=final NAME=char-lifafe-3d-final-sample bash build3d.sh`.
