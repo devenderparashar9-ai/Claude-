@@ -1,0 +1,16 @@
+raw/
+trim/
+align/
+ch/
+sh/
+audio/
+clips/
+sfx/
+b3d/out/
+b3d/tex/
+__pycache__/
+plan.json
+list.txt
+cap.ass
+cap.srt
+*.mp4
