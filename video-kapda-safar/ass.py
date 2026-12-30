@@ -48,8 +48,8 @@ for o in P['ov']:
     if o['small']: ev.append(f"Dialogue: 3,{tc(o['a']+.12)},{tc(b)},Small,,0,0,0,,{{\\an1\\pos(136,852)\\fad(220,180)}}{o['small']}")
 for s in G:   # cards: words over real footage
     a,b=s['at'],s['end']; n,t=s['v'][3],s['v'][4]; e=lambda st,x,y,txt,d,extra='':ev.append(f"Dialogue: 4,{tc(a+d)},{tc(b-.08)},{st},,0,0,0,,{{\\an5\\pos({x},{y})\\fad(260,200)\\fscx92\\fscy92\\t(0,900,0.5,\\fscx100\\fscy100){extra}}}{txt}")
-    if s['seg']=='title': e('T1',960,330,'उतरी हुई शर्ट का',.25); e('T2',960,520,'आखिरी सफ़र',.6)
-    elif s['seg']=='end': e('T1',960,330,'इसकी असली कीमत',.2); e('T2',960,510,'कौन चुकाएगा?',.6); e('T1',960,800,'कमेंट में लिखिए',1.5,'\\fs120\\c&H3CB4FF&')
+    if s['seg']=='title': e('T1',960,270,'उतरी हुई शर्ट का',.25); e('T2',960,540,'आखिरी सफ़र',.6)
+    elif s['seg']=='end': e('T1',960,255,'इसकी असली कीमत',.2); e('T2',960,530,'कौन चुकाएगा?',.6); e('T1',960,800,'कमेंट में लिखिए',1.5,'\\fs120\\c&H3CB4FF&')
     else: e('Num',960,360,n,.1); e('Chap',960,590,t,.3)
 import os   # place names that follow the 3D globe
 for s in P['shots']:
@@ -62,7 +62,7 @@ for s in P['shots']:
             x=J[str(min(mx,int(o0+k/sl)))][z]; vis=min(1,vis+.12) if x[3] else max(0,vis-.2)
             if vis<=0 or not(.02<x[1]<.9 and .05<x[2]<.96): continue
             dy=-34 if nm in('कनाडा','जापान') else 30 if nm=='कोरिया' else 0; big='\\fs124\\c&H3CB4FF&' if nm=='पानीपत' else ''
-            ev.append(f"Dialogue: 5,{tc(s['at']+k/25)},{tc(s['at']+(k+1)/25)},Lab,,0,0,0,,{{\\an4\\pos({x[1]*1920+30:.1f},{(1-x[2])*1080+dy:.1f})\\alpha&H{int(255*(1-vis)):02X}&{big}}}{nm}")
+            ev.append(f"Dialogue: 5,{tc(s['at']+k/25)},{tc(s['at']+(k+1)/25)},Lab,,0,0,0,,{{\\an4\\pos({x[1]*1920+(74 if nm=='पानीपत' else 40):.1f},{(1-x[2])*1080+dy:.1f})\\alpha&H{int(255*(1-vis)):02X}&{big}}}{nm}")
 run=None;runs=[]
 for s in P['shots']:
     x=story.TAG.get(s['seg']) if s['v'][0]=='c' else None
