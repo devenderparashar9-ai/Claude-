@@ -15,6 +15,7 @@ if __name__=='__main__':
     if need>d-.1: slow=min(1.6,need/(d-.1)); at=0
     else: slow=1; at=max(0,min(at,d-need-.1))
     base='eq=contrast=1.04:saturation=.98,vignette=PI/7' if i.startswith('b_') else 'eq=contrast=1.06:saturation=1.0:gamma=0.98,colorbalance=rs=-.015:bs=.02:rh=.025:bh=-.03,vignette=PI/6.5'
+    if i in('b_mount','b_woman'): base=base.replace('saturation=.98','saturation=1.06:gamma=1.32')
     if i.startswith('b_'): base='unsharp=5:5:.7:3:3:.2,'+base+',noise=alls=3:allf=t'
     if card and i!='b_mount': base+=',gblur=sigma=4,eq=brightness=-.03' if i.startswith('b_') else ',gblur=sigma=7,eq=brightness=-.16:saturation=.8'
     vf=(f"select='not(mod(n,{step}))'," if step>1 else '')+f"setpts=N/25/TB*{slow:.4f},fps=25,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,setsar=1,{base},format=yuv420p"
