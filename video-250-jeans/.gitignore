@@ -1,0 +1,17 @@
+ch/
+raw/
+trim/
+align/
+clips/
+sh/
+sfx/
+audio/
+prev/
+*.mp4
+cap.*
+plan.json
+gfxlist.json
+list.txt
+__pycache__/
+*.log
+thumb/
