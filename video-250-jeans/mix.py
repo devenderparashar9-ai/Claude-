@@ -68,4 +68,3 @@ for _ in range(3):
     if abs(m[0]+16)<.15: break
     gain+=-16-m[0]
 spk=duck>.9; print('voice minus bed while speaking dB',round(rmsdb(V[spk])-rmsdb(B[spk].mean(1)),1))
-spk=duck>.9; print('voice above bed while speaking dB',round(rmsdb(V[spk])-rmsdb(B[spk].mean(1)),1))

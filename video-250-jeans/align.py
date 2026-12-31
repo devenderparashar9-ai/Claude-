@@ -5,7 +5,8 @@ os.makedirs('align',exist_ok=True); os.makedirs('trim',exist_ok=True)
 from faster_whisper import WhisperModel
 M=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=int(os.environ.get('TH','2')))
 norm=lambda s:''.join(c for c in unicodedata.normalize('NFD',s) if c not in '़ँंः' and (unicodedata.category(c)[0] in 'LMN'))
-for s in segs():
+K,NN=(int(a) for a in (sys.argv[1:3] or (0,1)))   # python align.py [part parts]
+for s in segs()[K::NN]:
     n=f"{s['i']:03d}"; r=f'raw/{n}.wav'; o=f'align/{n}.json'
     if not os.path.exists(r) or (os.path.exists(o) and os.path.getmtime(o)>os.path.getmtime(r)): continue
     try: x,sr=sf.read(r)
