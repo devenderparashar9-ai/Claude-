@@ -13,10 +13,10 @@ YCbCr Matrix: TV.709
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Mukta SemiBold,79,&H00FFFFFF,&H0,&H00121315,&H90000000,0,0,0,0,100,100,0,0,1,5.5,3,2,160,160,36,1
+Style: Cap,Mukta SemiBold,90,&H00FFFFFF,&H0,&H00121315,&H90000000,0,0,0,0,100,100,0,0,1,5.5,3,2,160,160,36,1
 Style: Big,Mukta ExtraBold,205,&H0045BEFF,&H0,&H00121315,&H90000000,0,0,0,0,100,100,0,0,1,6,5,1,130,130,330,1
-Style: Small,Mukta SemiBold,68,&H00FFFFFF,&H0,&H00121315,&H90000000,0,0,0,0,100,100,0,0,1,5,3,1,134,130,290,1
-Style: Tag,Mukta ExtraBold,54,&H0045BEFF,&H0,&H28221408,&H28221408,0,0,0,0,100,100,1,0,3,12,0,9,50,60,48,1
+Style: Small,Mukta SemiBold,92,&H00FFFFFF,&H0,&H00121315,&H90000000,0,0,0,0,100,100,0,0,1,5,3,1,134,130,290,1
+Style: Tag,Mukta ExtraBold,54,&H0045BEFF,&H0,&H28221408,&H28221408,0,0,0,0,100,100,0,0,3,12,0,9,50,60,48,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
