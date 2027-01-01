@@ -21,9 +21,9 @@ def hit(n,at,lev):
     if n not in SFXC: x=pack(sf.read(f'sfx/{n}.wav')[0]) ; SFXC[n]=x/np.abs(x).max()
     put(SFXC[n],at,db(lev))
 E5=lambda i:A[i]+P['A'][str(i)]['dur']
-music('Jalandhar',M['title']-.1,M['chap1']+2.6,SRC[0],-4,.1,1.4)
-for k in range(2,7): music('Jalandhar',M[f'chap{k}']-.2,M[f'chap{k}']+2.7,SRC[k-1],-5)
-music('Long_Note_Two',E5(4)-.2,A[5]+.4,SRC[8],-9,.3,.6); music('Long_Note_Two',E5(35)-.2,M['chap5'],SRC[9],-8,.3,.5)
+music('Jalandhar',M['title']-.1,M['chap1']+2.5,SRC[0],-4,.1,1.4)
+for k in range(2,7): music('Jalandhar',M[f'chap{k}']-.2,M[f'chap{k}']+2.5,SRC[k-1],-5)
+music('Long_Note_Two',E5(4)-.2,A[5],SRC[8],-9,.3,.6); music('Long_Note_Two',E5(35)-.2,M['chap5'],SRC[9],-8,.3,.5)
 music('Jalandhar',M['end']-.3,T,SRC[7],-4,.3,2.4)
 hit('s2918',M['title']-2.4,-13); hit('s195',.12,-20)
 for k in range(1,7): hit('s2983',M[f'chap{k}']+.1,-17); hit('s1489',M[f'chap{k}']-1.0,-20)
@@ -57,7 +57,7 @@ for s in P['shots']:
         for x in(1.9,3.3,4.7): ev(s,x,lambda a:ping(a,-19,520,10))
     if i=='taar_loose': ev(s,2.1,lambda a:cl(a,-22,800,5000,9,.5))
     if i.startswith('press'):
-        for x in(1.0,3.4): ev(s,x,lambda a:cl(a,-17 if 'tight' in i else -21,70,500 if 'loose' in i else 900,14))
+        for x in(.52,2.92): ev(s,x,lambda a:cl(a,-17 if 'tight' in i else -21,70,500 if 'loose' in i else 900,14))
     if i=='mac_hole': ev(s,s['v'][2]+.15,lambda a:cl(a,-22,900,6000,9,.4))
 # market sound: the clip's own when it has it, else the crowd recorded in the other market clips
 def nat(i): 

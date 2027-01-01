@@ -3,12 +3,12 @@ import json,os,glob,subprocess,story
 from parse2 import segs
 FPS=25; S=segs(); A={}; 
 for s in S:
-    f=f"align/{s['i']:03d}.json"
+    f=f"pa/{s['i']:03d}.json"
     A[s['i']]=json.load(open(f)) if os.path.exists(f) else dict(dur=len(s['say'].split())/3.05,tok=None,est=1)
     a=A[s['i']]
     if not a.get('tok'):
         n=len(s['toks']); a['tok']=[[a['dur']*k/n,a['dur']*(k+1)/n] for k in range(n)]
-gap={1:.5,3:.6,4:1.2,5:.7,11:.7,13:.7,16:.7,19:.7,20:1.0,22:.7,24:.8,26:.9,27:.8,28:.7,31:.8,32:.9,33:.6,34:.8,35:1.4,37:.8,39:.9,40:.8,41:.9,45:.7,48:.6,49:.8,50:.8,51:.9,53:.8,54:.9,55:1.0,56:.9}
+gap={1:.5,3:.6,4:1.2,5:.7,11:.7,13:.7,16:.7,19:.7,20:1.0,22:.7,24:.8,26:.9,27:.8,28:.7,31:.8,32:.9,33:.6,34:.8,35:1.4,37:.8,39:.9,40:.8,41:.9,45:.7,48:.6,49:.8,50:.8,51:.9,53:.8,54:.9,55:1.0,56:.9}; gap={k:round(v*.72,2) for k,v in gap.items()}
 t=.9; st={}; ch='INTRO'; marks={}
 fr=lambda x:round(x*FPS)/FPS
 for s in S:
@@ -19,7 +19,7 @@ for s in S:
         if n.startswith('CH'): marks['chap'+n[2:]]=fr(t+(.0 if ch=='INTRO' else .25)); t=marks['chap'+n[2:]]+2.6
         else: t+=1.0
         ch=n
-    st[i]=round(t,4); t+=A[i]['dur']+gap.get(i,.5)
+    st[i]=round(t,4); t+=A[i]['dur']+gap.get(i,.36)
 end=fr(t+.15); total=end+5.5; marks['end']=end
 D={s['i']:s for s in S}
 def cue(i,c,frac=None):
@@ -39,6 +39,9 @@ for a,b,v in story.V:
     else: at=cue(a,b)-(.22 if b is None else .12)
     shots.append(dict(at=0 if not shots else fr(at),seg=a,v=v))
 for k,s in enumerate(shots): s['end']=shots[k+1]['at'] if k+1<len(shots) else fr(total); s['dur']=round(s['end']-s['at'],3)
+LEN=dict(hero=5.3,khuli=5.16,khuli_r=5.16,taar_tight=4.36,taar_loose=4.44,grade=6.8,press_loose=2.9,press_tight=3.2,godown=5.3)
+for s in shots:
+    if s['v'][1] in LEN: s['v']=('c',s['v'][1],round(max(0,min(s['v'][2],LEN[s['v'][1]]-s['dur']-.12)),2))
 for s in shots:
     if s['v'][0]=='g': s['P']={k:(round(cue(*c)-s['at'],3) if isinstance(c,tuple) else c) for k,c in s['v'][2].items()}
 # captions

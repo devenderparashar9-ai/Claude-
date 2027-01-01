@@ -15,6 +15,7 @@ if __name__=='__main__':
     if need>d-.1: slow=min(1.6,need/(d-.1)); at=0
     else: slow=1; at=max(0,min(at,d-need-.1))
     base='eq=contrast=1.05:saturation=1.04:gamma=%s,colorbalance=rs=-.012:bs=.02:rh=.02:bh=-.025,vignette=PI/7'%('1.12' if i in('36899602','20031164','a316033062') else '1.02')
+    if i.split('_')[0] in('hero','khuli','taar','grade','press','mac','godown'): base=base.replace('contrast=1.05:saturation=1.04','contrast=1.14:saturation=1.14')
     vf=(f"select='not(mod(n,{step}))'," if step>1 else '')+f"setpts=N/25/TB*{slow:.4f},fps=25,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,setsar=1,{base},format=yuv420p"
     r=subprocess.run(['nice','ffmpeg','-v','error','-y','-ss',f'{at:.3f}','-i',f'{CL}/{i}.mp4','-vf',vf,'-frames:v',str(N),*ENC,'-threads','2','-f','mp4',o+'.t'],capture_output=True,text=True)
     if r.returncode: print('ERR',i,r.stderr[-300:]); continue

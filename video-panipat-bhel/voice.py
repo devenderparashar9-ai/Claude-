@@ -5,7 +5,7 @@ def rms(x):
     f=x[:len(x)//4800*4800].reshape(-1,4800); r=np.sqrt((f**2).mean(1)); return 20*np.log10(np.sqrt((r[r>r.max()*.1]**2).mean()))
 X={}
 for i in P['st']:
-    try: x,_=sf.read(f'trim/{int(i):03d}.wav')
+    try: x,_=sf.read(f'pt/{int(i):03d}.wav')
     except Exception: continue
     X[i]=x; lv[i]=rms(x)
 med=float(np.median(list(lv.values())))

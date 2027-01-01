@@ -7,7 +7,7 @@ lib.H=H='/root/w/b3'; os.makedirs(H+'/tex',exist_ok=True); os.makedirs(H+'/out',
 PAL.update({'blue':((38,52,84),(150,160,176)),'navy':((20,26,44),(120,128,150)),'grey':((84,84,86),(168,168,170)),'white':((204,198,186),(170,172,178)),'mustard':((168,118,44),(224,204,160)),'orange':((158,74,38),(220,190,160)),'purple':((66,44,78),(180,165,190)),'pink':((168,98,108),(226,200,200)),'teal':((36,86,92),(180,206,206)),'black':((24,24,27),(70,70,76)),'beige':((156,136,108),(214,200,176)),'denim':((66,88,124),(150,168,196))})
 COL=[('navy','plain'),('denim','plain'),('beige','plain'),('blue','stripe'),('black','plain'),('grey','plain'),('red','check'),('mustard','plain'),('teal','plain'),('green','check'),('white','plain'),('pink','plain'),('grey','stripe'),('purple','plain'),('blue','check'),('orange','plain'),('black','plain'),('grey','plain')]
 def setup(samples=10,w=1280,h=720,**k):
-    s=reset(**k); s.render.resolution_x=w; s.render.resolution_y=h; s.cycles.samples=min(10,samples); s.cycles.adaptive_threshold=.06; return s
+    s=reset(**k); s.render.resolution_x=w; s.render.resolution_y=h; s.cycles.samples=6; s.cycles.adaptive_threshold=.06; return s
 def mats():
     L=[]
     for n,(c,st) in enumerate(COL):
