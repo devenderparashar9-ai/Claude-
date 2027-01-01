@@ -38,9 +38,10 @@ for n,c in enumerate(P['caps'],1):
     ev.append(f"Dialogue: 1,{tc(c['a'])},{tc(c['b'])},Cap,,0,0,0,,{{\\fad(60,60)}}"+'\\N'.join(f(l) for l in L))
 G=[s for s in P['shots'] if s['v'][0]=='g']
 for o in P['ov']:
-    b=min([o['b']]+[g['at'] for g in G if g['at']>o['a']])
-    ev.append(f"Dialogue: 2,{tc(o['a'])},{tc(b)},Big,,0,0,0,,{{\\an1\\pos(130,742)\\fad(120,180)\\fscx80\\fscy80\\t(0,260,0.4,\\fscx100\\fscy100)}}{o['big']}")
-    if o['small']: ev.append(f"Dialogue: 3,{tc(o['a']+.15)},{tc(b)},Small,,0,0,0,,{{\\an1\\pos(138,815)\\fad(220,180)}}{o['small']}")
+    b=min([o['b']]+[g['at'] for g in G if g['at']>o['a']]); R=any(x['at']<=o['a']+.2<x['end'] and str(x['v'][1]).startswith('taar') for x in P['shots'])   # finger test: label on the right, clear of the hand
+    if o['small']=='उंगली नहीं जाएगी': b=min(b,next(x['end'] for x in P['shots'] if x['at']<=o['a']+.2<x['end'])-.02)
+    ev.append(f"Dialogue: 2,{tc(o['a'])},{tc(b)},Big,,0,0,0,,{{{'\\an3\\pos(1790,742)' if R else '\\an1\\pos(130,742)'}\\fad(120,180)\\fscx80\\fscy80\\t(0,260,0.4,\\fscx100\\fscy100)}}{o['big']}")
+    if o['small']: ev.append(f"Dialogue: 3,{tc(o['a']+.15)},{tc(b)},Small,,0,0,0,,{{{'\\an3\\pos(1790,815)' if R else '\\an1\\pos(138,815)'}\\fad(220,180)}}{o['small']}")
 run=None;runs=[]
 for s in P['shots']:
     x=story.TAG.get(s['seg']) if s['v'][0]=='c' else None
