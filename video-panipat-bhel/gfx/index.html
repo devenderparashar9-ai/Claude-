@@ -1,0 +1,51 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><style>
+@font-face{font-family:Mk;font-weight:500;src:url(../fonts/Mukta-Medium.ttf)}@font-face{font-family:Mk;font-weight:600;src:url(../fonts/Mukta-SemiBold.ttf)}@font-face{font-family:Mk;font-weight:700;src:url(../fonts/Mukta-Bold.ttf)}@font-face{font-family:Mk;font-weight:800;src:url(../fonts/Mukta-ExtraBold.ttf)}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#15110d;color:#f7efdf;font-family:Mk;font-weight:600}
+#bg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(16px) brightness(.55) saturate(.85)}
+#sh{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(20,14,8,.15),rgba(12,9,6,.72))}
+#s{position:absolute;inset:0}
+.a{position:absolute}.g{color:#ffc24a}.r{color:#ff6a50}.gr{color:#6fd68f}.m{color:#cdbfa6}
+.num{font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.tag{position:absolute;background:linear-gradient(160deg,#ead6a8,#d9bf88);color:#2a1d10;border-radius:26px;clip-path:polygon(0 50%,9% 0,100% 0,100% 100%,9% 100%);transform-origin:0 50%}
+.hole{position:absolute;width:44px;height:44px;border-radius:50%;background:#3a2917;box-shadow:0 0 0 12px #b9935a}
+.row{position:absolute;background:rgba(18,12,7,.66);border-left:10px solid #d9bf88;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 44px;font-weight:700}
+</style><body><div id="bg"></div><div id="sh"></div><div id="s"></div><script>
+const S=document.getElementById('s'),BG=document.getElementById('bg');
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const p=(t,s,d=.5)=>eo((t-s)/d), io=(t,s,d=1)=>eio((t-s)/d), back=(t,s,d=.5)=>{const x=cl((t-s)/d);return x<=0?0:1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN'); let els={};
+function add(id,html,css,cls='a'){const e=document.createElement('div');e.className=cls;e.style.cssText=css;e.innerHTML=html;S.appendChild(e);els[id]=e;return e}
+function show(id,v,dy=24){const e=els[id];e.style.opacity=v;e.style.transform=`translateY(${(1-v)*dy}px)`}
+function pop(id,v){const e=els[id];e.style.opacity=cl(v*1.5);e.style.transform=`scale(${.7+.3*v})`}
+const T=(id,html,y,size,x='')=>add(id,html,`left:0;width:1920px;text-align:center;top:${y}px;font-size:${size}px;line-height:1.3;${x}`);
+const H=s=>T('h',s,56,66,'font-weight:800');
+const q=s=>document.querySelector(s);
+const tee=(i,x,y,s)=>`<path id="i${i}" transform="translate(${x} ${y}) scale(${s})" d="M-22-46l-34 20 14 30 14-8v60h56v-60l14 8 14-30-34-20q-22 18-44 0z" fill="#e6d3a6"/>`;
+const svg=(id,x)=>add(id,`<svg width="1920" height="1080" viewBox="0 0 1920 1080">${x}</svg>`,'left:0;top:0');
+const swing=(t,a=5,k=1.3)=>a*Math.exp(-k*t)*Math.cos(t*6);
+const IMG={title:'hero',end:'godown',chap:'godown',sort:'khuli',net:'khuli',bill:'hero',calc:'hero',rate:'grade',dream:'hero'};
+const SC={
+title:{b(){const g=add('g','','left:210px;top:190px;width:1500px;height:620px','tag');add('k','₹5,000 में 60 किलो','left:380px;top:235px;width:1290px;text-align:center;font-size:118px;font-weight:800;color:#2a1d10');add('h','सौदा या धोखा?','left:380px;top:400px;width:1290px;text-align:center;font-size:212px;font-weight:800;line-height:1.2;color:#b3261e;white-space:nowrap');add('s','पानीपत की बंद भेल का सच','left:380px;top:675px;width:1290px;text-align:center;font-size:74px;font-weight:700;color:#4a3620');add('o','','left:268px;top:478px','hole')},
+ r(t,d){const a=swing(t),v=back(t,0,.5);S.style.transformOrigin='290px 500px';S.style.transform=`rotate(${a}deg) scale(${(.85+.15*v)*(1+.018*t/d)})`;['g','o'].forEach(k=>els[k].style.opacity=cl(v*2));show('k',p(t,.25));pop('h',back(t,.7,.6));show('s',p(t,1.5))}},
+chap:{b(P){add('g','','left:140px;top:330px;width:400px;height:330px','tag');add('n',P.n,'left:200px;width:330px;top:335px;text-align:center;font-size:250px;color:#b3261e;line-height:1.3','a num');add('o','','left:166px;top:473px;transform:scale(.7)','hole');add('h',P.t,'left:620px;top:375px;width:1240px;font-size:128px;font-weight:800;line-height:1.2');add('s',P.s,'left:624px;top:550px;width:1240px;font-size:60px;color:#ffc24a')},
+ r(t,d,P){const v=back(t,0,.45);['g','n','o'].forEach(k=>{els[k].style.opacity=cl(v*2)});els.g.style.transform=`rotate(${swing(t,7)}deg)`;els.n.style.transform=`rotate(${swing(t,7)}deg)`;show('h',p(t,.2));show('s',p(t,.5))}},
+end:{b(){T('a','सामने ₹5,000 की बंद भेल हो तो?',190,82,'color:#ffc24a;font-weight:700');[['1','बंद ख़रीदेंगे',180],['2','छाँटकर लेंगे',1000]].forEach(([n,s,x])=>{add('g'+n,`<div style="font-size:150px;font-weight:800;color:#b3261e;line-height:1.15">${n}</div><div style="font-size:96px;font-weight:800;line-height:1.2">${s}</div>`,`left:${x}px;top:360px;width:740px;height:360px;text-align:center;padding:24px 0 0 50px`,'tag')});T('c','कमेंट में 1 या 2 लिखिए',790,78,'font-weight:800')},
+ r(t,d){show('a',p(t,.1));['1','2'].forEach((n,i)=>{const v=back(t,.5+i*.35,.5),e=els['g'+n];e.style.opacity=cl(v*2);e.style.transform=`scale(${.8+.2*v}) rotate(${swing(Math.max(0,t-.5-i*.35),4)}deg)`});show('c',p(t,1.5))}},
+calc:{b(){add('a','<b class="num" style="font-size:210px">₹5,000</b>','left:140px;top:280px;width:780px;text-align:center');add('b','<b class="num" style="font-size:210px"><span class="m">÷</span> 60 <span style="font-size:110px">किलो</span></b>','left:930px;top:280px;width:850px');T('c','= ₹83 <span style="font-size:120px;color:#f7efdf">किलो</span>',500,300,'font-weight:800;color:#ffc24a;line-height:1.15')},
+ r(t,d,C){pop('a',back(t,C.a));pop('b',back(t,Math.min(C.b,C.a+.7)));pop('c',back(t,C.c-.1))}},
+rate:{b(){H('एक किलो का दाम');[['a','रिपोर्ट के मुताबिक़<br>सबसे कम',100,430,'#e6d3a6'],['b','राजू को<br>मिली',83,1080,'#ff6a50']].forEach(([k,n,v,x,c])=>{add('b'+k,'',`left:${x}px;bottom:390px;width:410px;background:${c};border-radius:12px 12px 0 0`);add('v'+k,'₹'+v,`left:${x}px;width:410px;text-align:center;font-size:150px;color:${c}`,'a num');add('n'+k,n,`left:${x-60}px;width:530px;top:700px;text-align:center;font-size:48px;line-height:1.2`)});add('z','80 किलो की भेल ₹8,000 से ₹30,000. स्रोत: Business Today, जुलाई 2026','left:0;width:1920px;top:148px;text-align:center;font-size:38px;font-weight:500','a m')},
+ r(t,d,C){show('h',p(t,0));show('z',p(t,C.a-.2));[['a',100,C.b],['b',83,C.c]].forEach(([k,v,s])=>{const h=v*3.5*io(t,s-.5,.7);els['b'+k].style.height=h+'px';els['v'+k].style.top=(690-h-165)+'px';els['v'+k].style.opacity=p(t,s-.3);show('n'+k,p(t,s-.5))})}},
+dream:{b(){H('राजू के मन का हिसाब');[['a','60 किलो',170],['b','120 कपड़े',700],['c','× ₹200',1230]].forEach(([k,s,x])=>add(k,s,`left:${x}px;width:520px;top:260px;height:170px;text-align:center;font-size:104px;line-height:170px;background:rgba(18,12,7,.66);border-radius:14px`,'a num'));T('d','₹24,000',470,330,'font-weight:800;color:#6fd68f;line-height:1.15')},
+ r(t,d,C){show('h',p(t,0));pop('a',back(t,C.a-.1));pop('b',back(t,C.b-.1));pop('c',back(t,C.c-.1));els.d.textContent=inr(24000*io(t,C.d-.3,.9));pop('d',back(t,C.d-.3))}},
+sort:{b(){H('भेल से निकले 120 कपड़े');let g='';for(let i=0;i<120;i++)g+=tee(i,175+(i%20)*82.5,225+(i/20|0)*82,.62);svg('o',g);[['b','50','फटे या दाग़ी','#ff6a50',150],['c','20','ग़लत साइज़','#b9a98c',720],['d','50','काम के','#6fd68f',1290]].forEach(([k,n,s,c,x])=>add(k,`<b class="num" style="font-size:120px;color:${c}">${n}</b><span style="font-size:58px;margin-left:22px">${s}</span>`,`left:${x}px;width:520px;top:700px;display:flex;align-items:center;justify-content:center`))},
+ r(t,d,C){show('h',p(t,0));for(let i=0;i<120;i++){const e=q('#i'+i);e.style.opacity=p(t,.1+i*.006,.3);const col=Math.floor(i/20)+(i%20)*6;let c='#e6d3a6';if(col<50){if(t>C.b-.2+col*.012)c='#ff6a50'}else if(col<70){if(t>C.c-.2+(col-50)*.02)c='#7d705c'}else if(t>C.d-.2+(col-70)*.012)c='#6fd68f';e.setAttribute('fill',c)}['b','c','d'].forEach(k=>show(k,p(t,C[k]-.15)))}},
+bill:{b(P){H(P.h);const N=P.n.length,hh=118;P.n.forEach((s,i)=>add('x'+i,`<span>${s}</span><b class="num">${inr(P.v[i])}</b>`,`left:150px;width:960px;top:${175+i*(hh+14)}px;height:${hh}px;font-size:64px`,'row'));const y=175+N*(hh+14)+8;add('t',`<span>कुल खर्चा</span><b class="num r" style="font-size:112px">${P.tot}</b>`,`left:150px;width:960px;top:${y}px;height:150px;font-size:72px;border-color:#ff6a50`,'row');add('g',`<div style="font-size:60px">बिक्री से आए</div><div class="num gr" style="font-size:185px">${P.got}</div><div class="m" style="font-size:52px">${P.how}</div>`,'left:1150px;width:690px;top:270px;text-align:center')},
+ r(t,d,C){show('h',p(t,0));PP.n.forEach((s,i)=>{const c=C['abc'[i]],z=p(t,c-.15,.4),e=els['x'+i];e.style.opacity=z;e.style.transform=`translateX(${(1-z)*-90}px)`});pop('t',back(t,C.t-.1));pop('g',back(t,C.g-.15))}},
+net:{b(P){T('l',P.l,235,92,'font-weight:700');T('v',P.v,370,400,'font-weight:800;line-height:1.1');els.v.classList.add(P.k,'num')},
+ r(t,d,C){show('l',p(t,0));pop('v',back(t,C.a-.1,.45));const k=t>C.a?Math.exp(-(t-C.a)*5)*14*Math.sin(t*60):0;els.v.style.left=k+'px'}},
+};
+let cur,PP;
+function setup(n,P){cur=n;PP=P;S.innerHTML='';S.style.transform='';S.style.opacity=1;els={};BG.style.backgroundImage=`url(${IMG[n]}.jpg)`;SC[n].b(P)}
+function frame(t,d){BG.style.transform=`scale(${1.04+.05*t/d}) translateX(${-10+20*t/d}px)`;SC[cur].r(t,d,PP)}
+</script></body></html>
