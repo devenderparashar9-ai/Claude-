@@ -104,6 +104,12 @@ def hand(fist=False):   # cotton work glove and sleeve; fingertip at the origin,
     def jn(L,v,it):
         bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in L]; C.view_layer.objects.active=L[0]; bpy.ops.object.join(); o=C.object; q=o.modifiers.new('r','REMESH'); q.mode='VOXEL'; q.voxel_size=v; bpy.ops.object.modifier_apply(modifier='r'); s=o.modifiers.new('s','SMOOTH'); s.iterations=it; bpy.ops.object.modifier_apply(modifier='s'); bpy.ops.object.shade_smooth(); return o
     g=jn(L,.0022,5); g.data.materials.clear(); g.data.materials.append(m)
-    s=jn(c((-.205,-.028,-.006),(-.50,-.028,-.006),.040,k,.055,16),.004,3); s.data.materials.clear(); s.data.materials.append(k)
+    # fist in the tall frame gets a longer sleeve
+    Z=bool(os.environ.get('VERT')) and fist; s=jn(c((-.205,-.028,-.006),(-.50-.9*Z,-.028,-.006),.040,k,.055+.02*Z,16+44*Z),.004+.003*Z,3); s.data.materials.clear(); s.data.materials.append(k); s.data.polygons.foreach_set('material_index',[0]*len(s.data.polygons))
     for v in s.data.vertices: q=.0016*math.sin(v.co.x*170+v.co.z*55+2*math.sin(v.co.x*31))+.0012*math.sin(v.co.x*260-v.co.y*80); v.co.y+=q*1.2; v.co.z+=q
     e=bpy.data.objects.new('hand',None); C.scene.collection.objects.link(e); g.parent=s.parent=e; return e
+if os.environ.get('VERT'):   # 9:16 version for the reel: same scenes, portrait frame, wider lens; frames go to out/v_NAME
+    _s,_c,_r=setup,cam,render
+    def setup(samples=10,w=1280,h=720,**k): s=_s(samples,w,h,**k); s.render.resolution_x,s.render.resolution_y=720,1280; return s
+    def cam(loc,look,lens=40,f=None,fs=2.8): return _c(loc,look,lens*float(os.environ.get('LENS','.8')),f,fs)
+    def render(name,frames,upd=None,every=1): _r('v_'+name,frames,upd,every)

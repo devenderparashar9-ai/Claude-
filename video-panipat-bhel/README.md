@@ -13,3 +13,7 @@ Build order (from this folder, clips in `clips/`):
 - `upload_base.txt`, `upload.txt`: title, description, sources, credits, tags; `subtitles.srt`: captions
 
 Visuals are stock footage and 3D, not real Panipat shops. Raju and his numbers are an example.
+
+## Reel (9:16, 48 s)
+
+`reel/` holds the short vertical version: `script.txt` (narration), `tts.py` (voice groups), `reel.py` (shots, captions, sound, final encode), `khuli_v.py` (opening-bale clip), `cover.ass`, `caption.txt`. The 3D scenes are rendered again in portrait with `VERT=1` (`b3/reel.sh`). It uses `cut.py`, `align.py`, `pace.py` and `parse2.py` from this folder. Rendered video, stock clips and music are not in git.
