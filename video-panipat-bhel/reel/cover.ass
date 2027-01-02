@@ -1,0 +1,19 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Mukta ExtraBold,124,&H00FFFFFF,&H0,&H00101114,&H90000000,0,0,0,0,100,100,0,0,1,7,3,5,90,90,0,1
+Style: Big,Mukta ExtraBold,200,&H0045BEFF,&H0,&H00101114,&H90000000,0,0,0,0,100,100,0,0,1,9,5,8,50,50,0,1
+Style: Small,Mukta SemiBold,106,&H00FFFFFF,&H0,&H00101114,&H90000000,0,0,0,0,100,100,0,0,1,6,3,8,50,50,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:09.00,Big,,0,0,0,,{\pos(540,300)\fs300}₹5,000
+Dialogue: 1,0:00:00.00,0:00:09.00,Big,,0,0,0,,{\pos(540,600)\fs150\c&HFFFFFF&}60 किलो कपड़ा
+Dialogue: 1,0:00:00.00,0:00:09.00,Big,,0,0,0,,{\pos(540,1330)\fs190\c&H4A4AFF&}असली या धोखा?
